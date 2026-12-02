@@ -95,7 +95,7 @@ Service-page images (Unsplash License; Unsplash photo id in brackets, open as `h
 
 Hosted on GitHub Pages from the `main` branch: https://seoclicksconsultant.github.io/mercedes-service-abu-dhabi/
 
-- Pages are `index, follow`, each with a canonical URL and absolute `og:url` / `og:image`. The base URL is `SITE` at the top of `build.py`; change it there if a custom domain is added, then rebuild.
+- Pages are `noindex, nofollow` (set in `_src/partials/head.html`), each with a canonical URL and absolute `og:url` / `og:image`. The base URL is `SITE` at the top of `build.py`; change it there if a custom domain is added, then rebuild.
 - `sitemap.xml` is written on every build. Submit it in Google Search Console.
 
 ## Facts taken from exoticautoservices.ae
