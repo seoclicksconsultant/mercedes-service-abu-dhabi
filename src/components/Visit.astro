@@ -4,6 +4,8 @@ import Hours from './Hours.astro';
 import Pay from './Pay.astro';
 import Access from './Access.astro';
 import { BIZ } from '../data/business';
+interface Props { call?: boolean }
+const { call = true } = Astro.props;
 ---
 <div class="visit">
   <div class="visit__map rv" data-rv="left"><iframe title="Map to the workshop in Musaffah M-37" src={BIZ.mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
@@ -11,7 +13,7 @@ import { BIZ } from '../data/business';
     <h2>Visit the workshop in Musaffah M-37</h2>
     <p class="visit__addr"><Icon name="pin" /><a href={BIZ.map} target="_blank" rel="noopener">{BIZ.address}</a></p>
     <Hours />
-    <div class="btns"><a class="btn" href={BIZ.map} target="_blank" rel="noopener"><Icon name="pin" />Get directions</a><a class="btn btn--line" href={`tel:${BIZ.tel}`}><Icon name="phone" />{BIZ.phone}</a></div>
+    <div class="btns"><a class="btn" href={BIZ.map} target="_blank" rel="noopener"><Icon name="pin" />Get directions</a>{call && <a class="btn btn--line" href={`tel:${BIZ.tel}`}><Icon name="phone" />{BIZ.phone}</a>}</div>
   </div>
 </div>
 <div class="visit__more">

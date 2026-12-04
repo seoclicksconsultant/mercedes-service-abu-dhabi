@@ -9,47 +9,113 @@ import Reviews from '../components/Reviews.astro';
 import BookBand from '../components/BookBand.astro';
 import Head from '../components/Head.astro';
 import HeroBand from '../components/HeroBand.astro';
+import Ticks from '../components/Ticks.astro';
+import Cta from '../components/Cta.astro';
+import { getCollection } from 'astro:content';
 import { BIZ } from '../data/business';
+import { link } from '../lib/links';
 
-const gallery = [['work-3', 'Mercedes on a workshop lift'], ['work-1', 'Technician working on a white G-Class engine'], ['facility', 'Technician inspecting a car from below'], ['bay', 'Technician under a car bonnet'], ['suspension', 'Car raised on a lift'], ['contract', 'Technicians at an open bonnet']];
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const gallery = [['hero', 'Mercedes E-Class in the workshop'], ['workshop', 'The workshop front in Musaffah M-37'], ['bay', 'Technician under a car bonnet'], ['major', 'Mercedes front end stripped for body repair'], ['minor', 'Technician tightening a part during a service'], ['engine', 'Cylinder head being rebuilt by hand']];
+const story = [
+  ['June 2016', 'The workshop opens', 'Al Zaabi Autocare opens its doors at Plot No. 69, Musaffah M-37.'],
+  ['Under one roof', 'Every trade in one place', 'Mechanical, electrical, body, paint and detailing work share the same floor, so a car never has to visit three garages.'],
+  ['Mercedes Service', 'A team for one brand', 'The part of the workshop that works only on Mercedes cars, from the A-Class to the G 63 and EQ models.'],
+  ['Today', '10+ years in Musaffah', `More than 1,000 customers, rated ${BIZ.rating} on Google from ${BIZ.reviews} reviews.`],
+];
+const standards: [IconName, string, string][] = [
+  ['check', 'We check before we quote', 'Every car gets a 360-degree check first, and the diagnostics read every control module, not only the engine codes.'],
+  ['doc', 'You approve every job in writing', 'You get a written quote. If we find anything else during the work, we stop and ask before going further.'],
+  ['shield', 'OEM parts, matched to your VIN', 'Parts are ordered against your chassis number and fitted to factory specification.'],
+  ['star', 'Invoices you can show a buyer', 'Every invoice lists the parts, part numbers and oil specification, so your service history is on record.'],
+];
 const steps = [
-  { title: 'Book in 60 seconds', text: 'Call, WhatsApp or send the form. Tell us the model, the year and the symptom.' },
-  { title: 'Pickup, if you have a contract', text: 'A driver collects the car and brings it back, free, with a service contract.' },
-  { title: '360-degree check, written quote', text: 'The whole car is inspected and you get the price in writing.' },
-  { title: 'Repaired, washed, returned', text: 'The work you approved is done, and a free car wash comes with the service.' },
+  { title: 'Tell us about the car', text: 'Call, WhatsApp or send the form with the model, the year and what the car is doing. Booking takes 60 seconds.' },
+  { title: 'Pickup, with a contract', text: 'A driver collects the car and brings it back, free, for customers with a service contract.' },
+  { title: '360-degree check and written quote', text: 'The whole car is inspected and you get the price in writing before any work starts.' },
+  { title: 'Repaired, washed, returned', text: 'Only the work you approved is done, and a free car wash comes with every service.' },
 ];
 const included: [IconName, string, string][] = [
-  ['percent', 'Up to 35% off repairs', 'Eligibility depends on the car and the offer, so ask what yours qualifies for.'],
-  ['drop', 'Free car wash', 'Included with service.'],
-  ['truck', 'Free pickup and drop-off', 'By driver, for customers with a service contract.'],
-  ['doc', 'Service contracts', 'Quoted on the car and its mileage.'],
-  ['shield', 'OEM parts', 'Fitted to factory specification.'],
-  ['headset', '24/7 customer support', 'The workshop itself is open 9 AM to 10 PM Monday to Saturday and 9 AM to 7 PM on Sunday.'],
+  ['percent', 'Up to 35% off repairs', 'Whether a discount applies depends on the car and the offer, and it is confirmed on your quote.'],
+  ['drop', 'Free car wash', 'Included with every service.'],
+  ['truck', 'Free pickup and drop-off', 'By our driver, for customers with a service contract.'],
+  ['doc', 'Service contracts', 'Priced on the car and its mileage.'],
+  ['headset', '24/7 customer support', 'The workshop is open 9 AM to 10 PM Monday to Saturday and 9 AM to 7 PM on Sunday.'],
+  ['users', '1,000+ customers', `Rated ${BIZ.rating} from ${BIZ.reviews} Google reviews.`],
 ];
+const range = ['Sedans: A, C, E and S-Class', 'Coupes and 4-doors: CLA, CLE, CLS', 'SUVs: GLA, GLB, GLC, GLE, GLS', 'G-Class: G 500, G 63', 'AMG and Maybach models', 'EQ electric: EQA, EQB, EQE, EQS'];
 ---
-<Base title="About Mercedes Service Abu Dhabi | Musaffah M-37" description="Mercedes Service Abu Dhabi is the Mercedes service of an independent Musaffah workshop founded in June 2016: 2,800 square metres and 23 mechanics." current="about">
+<Base title="About Us | Our Story, Standards and Team Since 2016" description="Meet the independent workshop behind this site: open since June 2016, with 23 mechanics, a 2,800 m² floor, written quotes before any work and OEM parts." current="about">
   <section class="ahero">
     <Pic name="front" width={1200} sizes="100vw" eager class="ahero__bg" />
     <div class="wrap ahero__grid">
       <div class="ahero__text">
-        <p class="ahero__tag">Since June 2016 · Plot No. 69, Musaffah M-37</p>
-        <h1>The Musaffah workshop behind your Mercedes</h1>
-        <p class="lead">Mercedes Service Abu Dhabi is the Mercedes side of {BIZ.operator}: an independent workshop with 23 mechanics, a 2,800 square metre floor and room for 43 cars a day, open seven days a week.</p>
-        <div class="btns"><a class="btn" href="#estimate">Book now <Icon name="arrow" /></a><a class="btn btn--line" href={`tel:${BIZ.tel}`}><Icon name="phone" />{BIZ.phone}</a></div>
+        <p class="ahero__tag">Since June 2016 · Musaffah M-37</p>
+        <h1>About us: independent since 2016</h1>
+        <p class="lead">We are the Mercedes side of {BIZ.operator}: 23 mechanics on a 2,800 square metre floor in Musaffah, open seven days a week. We are not a dealer, and we tell you the price in writing before we touch the car.</p>
+        <div class="btns"><a class="btn" href={`tel:${BIZ.tel}`}><Icon name="phone" />Call now</a><a class="btn btn--line" href={link("contact-us/")}>Contact us</a></div>
       </div>
-      <div class="ahero__shots" aria-hidden="true"><Pic name="work-2" width={700} sizes="360px" eager /><Pic name="work-1" width={600} sizes="300px" eager /><Pic name="facility" width={600} sizes="300px" eager /></div>
+      <div class="ahero__shots" aria-hidden="true">
+        <figure class="s1"><Pic name="work-2" width={760} sizes="(max-width: 860px) 60vw, 380px" eager /></figure>
+        <figure class="s2"><Pic name="work-1" width={560} sizes="(max-width: 860px) 40vw, 260px" eager /></figure>
+        <figure class="s3"><Pic name="facility" width={560} sizes="(max-width: 860px) 40vw, 260px" eager /></figure>
+        <p class="ahero__badge"><b>{BIZ.rating} <Icon name="star" /></b><span>{BIZ.reviews} Google reviews</span></p>
+      </div>
     </div>
     <HeroBand />
   </section>
-  <section class="sec"><div class="wrap"><div class="split">
-    <div class="collage rv" data-rv="left"><Pic name="work-2" alt="Technicians working on a black Mercedes" /><Pic name="work-1" alt="Technician working on a white G-Class engine" /></div>
-    <div class="prose rv" data-rv="right"><h2>An independent alternative to the dealer</h2><p>The service covers the Mercedes range: sedans, SUVs, G-Class, AMG and classics. Mechanical, electrical, body, paint and detailing work happen at the same address, so one car does not need three garages.</p><p>Every job begins with a 360-degree check and a written quote. You decide after you have read it.</p></div>
-  </div></div></section>
+
+  <section class="sec story"><div class="wrap story__grid">
+    <div class="story__intro rv" data-rv="left">
+      <p class="story__year" aria-hidden="true">2016</p>
+      <h2>Our story</h2>
+      <p>{BIZ.operator} opened in Musaffah M-37 in June 2016. Mercedes Service is the part of the workshop that works only on Mercedes cars.</p>
+      <p>More than ten years later, the same workshop has room for 43 cars a day and offers 55 services, with 23 mechanics on a 2,800 square metre floor.</p>
+    </div>
+    <ol class="story__line">{story.map(([when, t, x]) => <li class="rv"><span>{when}</span><h3>{t}</h3><p>{x}</p></li>)}</ol>
+  </div></section>
+
   <section class="sec sec--photo"><Pic name="work-3" width={1200} sizes="100vw" class="sec__bg" /><div class="wrap"><Head title="The workshop in numbers" /><Numbers /></div></section>
-  <section class="sec"><div class="wrap"><Head title="How we work" /><Steps items={steps} /></div></section>
-  <section class="sec sec--paper"><div class="wrap"><Head title="Inside the workshop" /><div class="gallery">{gallery.map(([n, alt]) => <figure class="rv" data-rv="zoom"><Pic name={n} alt={alt} width={900} /><figcaption>{alt}</figcaption></figure>)}</div></div></section>
+
+  <section class="sec"><div class="wrap">
+    <Head title="How we work on every car" text="These are the rules our team follows on every job, from an oil change to a gearbox rebuild." />
+    <div class="feats feats--4">{standards.map(([i, t, x]) => <article class="rv" data-tilt><i><Icon name={i} /></i><h3>{t}</h3><p>{x}</p></article>)}</div>
+    <Cta text="Want a written quote before anyone touches your car? Talk to us." />
+  </div></section>
+
+  <section class="sec sec--paper"><div class="wrap"><div class="split">
+    <div class="prose rv" data-rv="left">
+      <h2>The cars we work on</h2>
+      <p>Our mechanics see the same engines, gearboxes and electronics every week, so they know where each model tends to wear and what to check first.</p>
+      <Ticks items={range} />
+    </div>
+    <div class="prose rv" data-rv="right">
+      <h2>What we do</h2>
+      <p>Each service has its own page explaining the warning signs, what we check and how the work is done:</p>
+      <ul class="links">{services.map((s) => <li><a href={link(`${s.id}/`)}>{s.data.short} <Icon name="arrow" /></a></li>)}</ul>
+    </div>
+  </div></div></section>
+
+  <section class="sec"><div class="wrap"><Head title="From your first message to collection" /><Steps items={steps} /><Cta text="Ready for step one? Tell us about your car." /></div></section>
+
+  <section class="sec sec--paper"><div class="wrap"><Head title="Inside the workshop" text="Real photos of our team and our floor in Musaffah." /><div class="gallery">{gallery.map(([n, alt]) => <figure class="rv" data-rv="zoom"><Pic name={n} alt={alt} width={900} /><figcaption>{alt}</figcaption></figure>)}</div></div></section>
+
   <section class="sec"><div class="wrap"><Head title="What comes with the work" /><div class="feats">{included.map(([i, t, x]) => <article class="rv" data-tilt><i><Icon name={i} /></i><h3>{t}</h3><p>{x}</p></article>)}</div></div></section>
+
+  <section class="sec sec--ink"><div class="wrap"><div class="split">
+    <div class="prose rv" data-rv="left">
+      <h2>Independent, and clear about it</h2>
+      <p>We are not part of Mercedes-Benz and we are not an authorised dealer. We are an independent workshop that specialises in the brand.</p>
+      <p>Servicing outside the dealer does not by itself cancel your manufacturer's warranty. Because every invoice lists the parts and part numbers fitted, your service history stays documented for warranty claims and for resale.</p>
+    </div>
+    <div class="prose rv" data-rv="right">
+      <h2>Where to check us</h2>
+      <p>Read what owners say in our <a href={BIZ.map} target="_blank" rel="noopener">{BIZ.reviews} Google reviews</a> (rated {BIZ.rating}), or follow the team's work on {BIZ.social.map(([n, u], k) => <>{k ? (k === BIZ.social.length - 1 ? ' and ' : ', ') : ''}<a href={u} target="_blank" rel="noopener">{n}</a></>)}.</p>
+      <p>To see how we handle your details and how quotes and approvals work, read our <a href={link('privacy-policy/')}>Privacy Policy</a> and <a href={link('terms-conditions/')}>Terms and Conditions</a>.</p>
+    </div>
+  </div></div></section>
+
   <section class="sec sec--paper"><div class="wrap"><Reviews /></div></section>
   <BookBand title="Tell us the model and what the car is doing" text="You get a 360-degree check and a written quote before any work starts." />
-  <section class="sec"><div class="wrap"><Visit /></div></section>
+  <section class="sec"><div class="wrap"><Visit call={false} /></div></section>
 </Base>

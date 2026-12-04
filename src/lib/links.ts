@@ -7,7 +7,10 @@ export const link = (path = '') => `${base}/${path}`;
 export const abs = (path = '') => new URL(link(path), import.meta.env.SITE).href;
 
 export const waLink = (text: string) => `https://wa.me/${BIZ.wa}?text=${encodeURIComponent(text)}`;
-export const WA_BOOK = waLink('Hello Mercedes Service Abu Dhabi, I would like to book my Mercedes in.');
+// Plain messages about a Mercedes: no brand name, no mention of a website.
+export const waMessage = (topic?: string) => (topic ? `Hi, I need help with ${topic} for my Mercedes.` : "Hi, I'd like to book my Mercedes in for a service.");
+export const waAbout = (topic: string) => waLink(waMessage(topic));
+export const WA_BOOK = waLink(waMessage());
 export const BUSINESS_ID = new URL('#business', abs()).href;
 
 const plain = (s: string) => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<');
@@ -17,3 +20,5 @@ export const faqSchema = (items: Faq[]) => ({
   '@type': 'FAQPage',
   mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: plain(q), acceptedAnswer: { '@type': 'Answer', text: plain(a) } })),
 });
+/** Lower-case for use mid-sentence, keeping acronyms such as AC or ABS. */
+export const lower = (s: string) => s.replace(/\b[A-Z][a-z]+\b/g, (w) => w.toLowerCase());

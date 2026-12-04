@@ -1,28 +1,8 @@
 ---
-import Base from '../layouts/Base.astro';
-import EstimateForm from '../components/EstimateForm.astro';
-import Icon from '../components/Icon.astro';
-import Visit from '../components/Visit.astro';
-import Areas from '../components/Areas.astro';
-import Head from '../components/Head.astro';
-import Pic from '../components/Pic.astro';
-import { BIZ } from '../data/business';
-import { WA_BOOK } from '../lib/links';
+// The contact page moved to /contact-us/. This keeps old links working.
+import { link, abs } from '../lib/links';
+const to = link('contact-us/');
 ---
-<Base title="Contact Mercedes Service Abu Dhabi | Mercedes Repair" description="Contact Mercedes Service Abu Dhabi, Plot No. 69, Musaffah M-37. Call or WhatsApp +971 50 669 7282. Open Mon–Sat 9 AM–10 PM, Sun 9 AM–7 PM." current="contact">
-  <section class="chero"><Pic name="work-2" width={1200} sizes="100vw" class="chero__bg" eager /><div class="wrap chero__grid">
-    <div class="rv" data-rv="left">
-      <h1>Tell us what your Mercedes is doing</h1>
-      <p class="lead">Call, WhatsApp or send the form. Booking takes 60 seconds, and customer support is available 24/7.</p>
-      <div class="reach">
-        <a href={`tel:${BIZ.tel}`} data-tilt><i><Icon name="phone" /></i><span><small>Call</small><b>{BIZ.phone}</b></span></a>
-        <a href={WA_BOOK} target="_blank" rel="noopener" data-tilt><i class="is-wa"><Icon name="wa" /></i><span><small>WhatsApp</small><b>{BIZ.phone}</b></span></a>
-        <a href={`mailto:${BIZ.email}`} data-tilt><i><Icon name="mail" /></i><span><small>Email</small><b>{BIZ.email}</b></span></a>
-        <a href={BIZ.map} target="_blank" rel="noopener" data-tilt><i><Icon name="pin" /></i><span><small>Workshop</small><b>Plot No. 69, Musaffah M-37</b></span></a>
-      </div>
-    </div>
-    <div class="rv" data-rv="right"><EstimateForm /></div>
-  </div></section>
-  <section class="sec"><div class="wrap"><Visit /></div></section>
-  <section class="sec sec--ink" id="areas"><div class="wrap"><Head title="How far you are from the workshop" /><Areas /></div></section>
-</Base>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><title>Contact us</title><meta name="robots" content="noindex, nofollow" /><link rel="canonical" href={abs('contact-us/')} /><meta http-equiv="refresh" content={`0; url=${to}`} /></head>
+<body><p><a href={to}>Contact us</a></p></body></html>

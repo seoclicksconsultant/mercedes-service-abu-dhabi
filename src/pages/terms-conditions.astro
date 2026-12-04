@@ -1,109 +1,72 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import LegalBody, { type LegalSection } from '../components/LegalBody.astro';
 import { link } from '../lib/links';
+import { PAYMENTS } from '../data/business';
+
+const contact = link('contact-us/');
+const privacy = link('privacy-policy/');
+const sections: LegalSection[] = [
+  { id: 'about-these-terms', h: 'About these terms', html: `
+<p>These terms explain how this website may be used and how we handle requests, quotes and work on your car. "We", "us" and "our" mean Al Zaabi Autocare, an independent car workshop in the United Arab Emirates. "You" means the person using the website or asking us to work on a car.</p>
+<p>By using the website or booking work with us, you accept these terms. If anything here is different from what we agree with you in writing for a particular job, such as a quote or a service contract, the written agreement applies to that job.</p>` },
+  { id: 'independence', h: 'We are an independent workshop', html: `
+<p>We repair and service Mercedes-Benz cars, but we are not part of Mercedes-Benz, not an authorised dealer and not connected to the brand in any other way. Mercedes-Benz, the three-pointed star and model names belong to Mercedes-Benz Group AG. We use them only to describe the cars we work on.</p>` },
+  { id: 'using-the-website', h: 'Using this website', html: `
+<p>Use the website only for lawful purposes. Please do not:</p>
+<ul>
+  <li>Send false details or book in someone else's name without their permission</li>
+  <li>Try to break into, overload or interfere with the website</li>
+  <li>Copy the text, photos or 3D models for use elsewhere without our written permission</li>
+</ul>
+<p>The information on the website, including symptom guides, maintenance tables and costs, is general guidance. It is not a diagnosis of your car. Only an inspection can tell you what your car needs.</p>` },
+  { id: 'requests-and-bookings', h: 'Requests and bookings', html: `
+<p>Sending the form, a WhatsApp message or an email is a request, not a confirmed booking. A booking is confirmed only when we reply with a date and time. If you cannot make it, please let us know as early as you can so we can give the slot to someone else.</p>` },
+  { id: 'quotes-and-approval', h: 'Quotes and your approval', html: `
+<p>Every job starts with a 360-degree check, followed by a written quote. We do not start work you have not approved.</p>
+<ul>
+  <li>Prices given before we have seen the car are estimates. The written quote after the inspection is the price for the work it lists.</li>
+  <li>If we find something else while working on the car, we stop and ask you before going further. Extra work is done only with your approval, and we record that approval.</li>
+  <li>A quote is valid for the period written on it, because part prices and availability change.</li>
+</ul>` },
+  { id: 'parts', h: 'Parts', html: `
+<p>We fit OEM parts matched to your car's chassis number (VIN), unless you choose a different option and that choice is written on the quote. Your invoice lists the parts fitted, with part numbers and the oil specification, so your service history is documented.</p>` },
+  { id: 'warranty', h: 'Warranty on our work', html: `
+<p>The warranty on a repair depends on the job and the parts used. Ask us before work starts and we will tell you the terms for your job. The warranty does not cover damage caused by accidents, misuse, or later work by someone else on the same part.</p>
+<p>Having your car serviced by an independent workshop does not by itself cancel the manufacturer's warranty. Keep your invoices: they show what was done and which parts were fitted.</p>` },
+  { id: 'offers-and-contracts', h: 'Offers, discounts and service contracts', html: `
+<ul>
+  <li><strong>Discounts of up to 35% on repairs</strong> depend on the car and the offer running at the time. We confirm whether a discount applies, and how much, on your quote.</li>
+  <li><strong>Service contracts</strong> are priced on the car and its mileage. What a contract covers is set out in the contract itself.</li>
+  <li><strong>Free pickup and drop-off</strong> by our driver comes with a service contract.</li>
+  <li><strong>The free car wash</strong> comes with a service.</li>
+</ul>` },
+  { id: 'pickup-and-drop-off', h: 'Pickup and drop-off', html: `
+<p>When our driver collects your car, we note the mileage, fuel level and any visible damage at handover. Please give the correct collection address, the car key and access to the car. The car must be registered and insured, as UAE law requires for any car on the road.</p>` },
+  { id: 'payment', h: 'Payment', html: `
+<p>Payment is due when the work is finished and before the car is released, unless we have agreed otherwise in writing. We accept cash and ${PAYMENTS.slice(0, 7).join(', ')}, as well as debit and credit cards and NFC mobile payments. VAT is charged where it applies and is shown on your invoice.</p>` },
+  { id: 'collecting-your-car', h: 'Collecting your car', html: `
+<p>We will tell you when your car is ready. Please collect it, or arrange delivery, within a reasonable time. Remove cash, valuables and personal items before handing the car over. We take care of the car while we have it, but we are not responsible for items left inside unless the law says otherwise.</p>` },
+  { id: 'refusing-work', h: 'When we may refuse work', html: `
+<p>We may refuse or stop work if it would be unsafe or illegal, if the car's ownership is unclear, or if our staff are treated abusively. If we stop, we charge only for work you approved and that has already been done.</p>` },
+  { id: 'liability', h: 'Our responsibility to you', html: `
+<p>We are responsible for carrying out the work you approve with reasonable care and skill. We are not responsible for faults that were already present and not part of the job, or for losses we could not reasonably have foreseen.</p>
+<p>Nothing in these terms limits your rights under the UAE Consumer Protection Law (Federal Law No. 15 of 2020) or any other law that cannot be excluded by agreement.</p>` },
+  { id: 'complaints', h: 'If something is not right', html: `
+<p>Tell us as soon as you can through the <a href="${contact}">contact page</a>, with your invoice number if you have it. A senior member of the team will look at the car and the job record and reply to you. We would rather put it right than have you go elsewhere.</p>` },
+  { id: 'website-content', h: 'Website content and availability', html: `
+<p>The text, photos, graphics and 3D scenes on this website belong to us or are used with permission. We try to keep everything accurate and up to date, but prices, offers and opening times can change, and the website may sometimes be unavailable for maintenance. Links to other websites are for convenience only. We do not control those websites.</p>` },
+  { id: 'privacy', h: 'Your personal data', html: `
+<p>How we collect and use your details is explained in our <a href="${privacy}">Privacy Policy</a>.</p>` },
+  { id: 'changes', h: 'Changes to these terms', html: `
+<p>We may update these terms when our services or the law change. The date at the top shows when they were last changed. A job is covered by the terms that applied when you approved it.</p>` },
+  { id: 'law', h: 'Governing law', html: `
+<p>These terms are governed by the laws of the Emirate of Abu Dhabi and the federal laws of the United Arab Emirates. Any dispute that cannot be settled between us goes to the courts of Abu Dhabi.</p>
+<p>If any part of these terms is found to be unenforceable, the rest still applies.</p>` },
+];
 ---
-<Base book={link('contact/#estimate')} title="Terms and Conditions | Mercedes Service Abu Dhabi" description="The terms that apply when you use the Mercedes Service Abu Dhabi website, ask for a quotation or book your Mercedes in at our Mussafah workshop.">
-<PageHero crumb="Terms and Conditions" title="Terms and Conditions" lead="The terms that apply when you use this website, ask for a quotation or book a car in."><p class="updated">Last updated 2 December 2026 · Applies to Mercedes Service Abu Dhabi, run by Al Zaabi Autocare, Plot No. 69, Musaffah M-37, Abu Dhabi</p></PageHero>
-<section class="sec"><div class="wrap legal">
-<aside class="toc"><b>On this page</b>
-<ol>
-      <li><a href="#introduction">Introduction</a></li>
-      <li><a href="#about-mercedes-service-abu-dhabi">About Mercedes Service Abu Dhabi</a></li>
-      <li><a href="#acceptance-of-terms">Acceptance of Terms</a></li>
-      <li><a href="#website-use">Website Use</a></li>
-      <li><a href="#service-enquiries-and-appointments">Service Enquiries and Appointments</a></li>
-      <li><a href="#appointment-cancellation-and-rescheduling">Appointment Cancellation and Rescheduling</a></li>
-      <li><a href="#service-estimates">Service Estimates</a></li>
-      <li><a href="#payment">Payment</a></li>
-      <li><a href="#customer-responsibilities">Customer Responsibilities</a></li>
-      <li><a href="#customer-property">Customer Property</a></li>
-      <li><a href="#vehicle-compliance">Vehicle Compliance</a></li>
-      <li><a href="#intellectual-property">Intellectual Property</a></li>
-      <li><a href="#website-availability">Website Availability</a></li>
-      <li><a href="#third-party-links">Third-Party Links</a></li>
-      <li><a href="#disclaimer">Disclaimer</a></li>
-      <li><a href="#limitation-of-liability">Limitation of Liability</a></li>
-      <li><a href="#force-majeure">Force Majeure</a></li>
-      <li><a href="#feedback-and-complaints">Feedback and Complaints</a></li>
-      <li><a href="#right-to-refuse-service">Right to Refuse Service</a></li>
-      <li><a href="#vehicle-pickup-and-delivery">Vehicle Pickup and Delivery</a></li>
-      <li><a href="#privacy">Privacy</a></li>
-      <li><a href="#changes-to-these-terms-and-conditions">Changes to These Terms and Conditions</a></li>
-      <li><a href="#governing-law">Governing Law</a></li>
-      <li><a href="#contact-us">Contact Us</a></li>
-      <li><a href="#entire-agreement">Entire Agreement</a></li>
-      </ol>
-</aside>
-<article class="prose">
-<h2 id="introduction">Introduction</h2>
-<p>Welcome to Mercedes Service Abu Dhabi. These Terms and Conditions govern your access to and use of our website and any enquiries, communications, or service requests submitted through it. By accessing or using this website, you acknowledge that you have read, understood, and agree to comply with these Terms and Conditions. If you do not agree with any part of these terms, you should discontinue using the website.</p>
-<h2 id="about-mercedes-service-abu-dhabi">About Mercedes Service Abu Dhabi</h2>
-<p>Mercedes Service Abu Dhabi is run by Al Zaabi Autocare, an independent automotive workshop providing vehicle maintenance, diagnostics, repair, detailing, and related automotive services. The information presented on this website is intended to help customers learn about our services and submit service enquiries. While we strive to keep all information accurate and up to date, service availability may vary based on operational requirements.</p>
-<h2 id="acceptance-of-terms">Acceptance of Terms</h2>
-<p>By using this website, submitting an enquiry, requesting a quotation, or contacting us through any online communication channel, you agree to these Terms and Conditions. Your continued use of the website after any updates to these terms also constitutes your acceptance of the revised version.</p>
-<h2 id="website-use">Website Use</h2>
-<p>Our website is intended to provide information about our services and allow customers to contact us regarding automotive repairs and maintenance. You agree to use the website responsibly and only for lawful purposes. Any misuse of the website that interferes with its normal operation or compromises its security is strictly prohibited.</p>
-<p>When using our website, you agree not to:</p>
-<ul>
-  <li>Provide false or misleading information</li>
-  <li>Attempt to gain unauthorised access to the website or its systems</li>
-  <li>Upload malicious software, viruses, or harmful code</li>
-  <li>Copy, reproduce, or distribute website content without permission</li>
-  <li>Use the website for unlawful or fraudulent purposes</li>
-</ul>
-<h2 id="service-enquiries-and-appointments">Service Enquiries and Appointments</h2>
-<p>Submitting an enquiry or requesting a service estimate through our website does not create a binding agreement or guarantee an appointment. All enquiries are subject to review, service availability, and confirmation by Mercedes Service Abu Dhabi. Appointment dates and times will only be confirmed after direct communication with our team.</p>
-<h2 id="appointment-cancellation-and-rescheduling">Appointment Cancellation and Rescheduling</h2>
-<p>We understand that circumstances may change and appointments may need to be rescheduled or cancelled. We encourage customers to notify Mercedes Service Abu Dhabi as early as reasonably possible if they are unable to attend a scheduled appointment. Appointment availability for rescheduled bookings may vary depending on our workshop schedule and service demand.</p>
-<h2 id="service-estimates">Service Estimates</h2>
-<p>Any quotations, estimates, or pricing information provided through our website, email, or other communication channels are offered for informational purposes only. Final pricing may vary depending on vehicle condition, inspection findings, labour requirements, replacement parts, and any additional services authorised by the customer before work begins.</p>
-<h2 id="payment">Payment</h2>
-<p>Payment for completed services is due upon completion of the agreed work unless otherwise confirmed in writing by Mercedes Service Abu Dhabi. We accept cash, debit cards, credit cards and NFC mobile payments, including Visa, Mastercard, American Express, China UnionPay, Diners Club, Discover and JCB. Any outstanding balances must be settled before the vehicle is released unless alternative arrangements have been approved.</p>
-<h2 id="customer-responsibilities">Customer Responsibilities</h2>
-<p>Customers play an important role in ensuring accurate service recommendations. You agree to provide truthful and complete information about your vehicle and service requirements. Failure to provide accurate information may affect the quality of our recommendations or the estimated cost of repairs.</p>
-<p>Customers are responsible for:</p>
-<ul>
-  <li>Providing accurate contact information</li>
-  <li>Supplying correct vehicle details where applicable</li>
-  <li>Informing us of any known vehicle issues</li>
-  <li>Responding promptly to requests for additional information</li>
-  <li>Authorising repairs before work begins where required</li>
-</ul>
-<h2 id="customer-property">Customer Property</h2>
-<p>While we take reasonable care of every vehicle entrusted to us, customers are responsible for removing cash, valuables, electronic devices, documents, and other personal belongings before leaving their vehicle for service. Mercedes Service Abu Dhabi is not responsible for the loss of or damage to personal items left inside the vehicle, except where required by applicable law.</p>
-<h2 id="vehicle-compliance">Vehicle Compliance</h2>
-<p>Customers are responsible for ensuring that their vehicles comply with all applicable laws and regulations, including valid registration, insurance, and any other legal requirements necessary for lawful operation. Mercedes Service Abu Dhabi reserves the right to refuse or discontinue services where providing those services would conflict with applicable laws, safety requirements, or workshop policies.</p>
-<h2 id="intellectual-property">Intellectual Property</h2>
-<p>All content available on this website, including text, graphics, images, logos, icons, designs, and other materials, is the property of Mercedes Service Abu Dhabi or its content providers unless otherwise stated. This content is protected by applicable intellectual property laws and may not be copied, reproduced, modified, distributed, or used without prior written permission.</p>
-<h2 id="website-availability">Website Availability</h2>
-<p>We make reasonable efforts to ensure that our website remains accessible and operates efficiently. However, uninterrupted availability cannot be guaranteed. The website may occasionally become unavailable due to maintenance, technical issues, software updates, or circumstances beyond our reasonable control.</p>
-<h2 id="third-party-links">Third-Party Links</h2>
-<p>Our website may include links to third-party websites for informational or convenience purposes. These external websites operate independently of Mercedes Service Abu Dhabi, and we do not control or endorse their content, services, or privacy practices. Visiting third-party websites is at your own discretion and subject to their respective terms and policies.</p>
-<h2 id="disclaimer">Disclaimer</h2>
-<p>The information provided on this website is intended for general informational purposes only. Although we make reasonable efforts to ensure the accuracy and reliability of the information presented, we do not guarantee that all content will always be complete, current, or error-free. Customers should contact us directly for the most up-to-date information regarding our services.</p>
-<p>Nothing contained on this website should be interpreted as professional mechanical advice without an inspection of your vehicle.</p>
-<h2 id="limitation-of-liability">Limitation of Liability</h2>
-<p>To the maximum extent permitted by applicable law, Mercedes Service Abu Dhabi shall not be liable for any direct, indirect, incidental, consequential, or special damages arising from the use of, or inability to use, this website. This includes any losses resulting from website interruptions, technical errors, inaccuracies, or reliance on information published on the website.</p>
-<p>Nothing in these Terms and Conditions excludes liability where such exclusion is prohibited by applicable law.</p>
-<h2 id="force-majeure">Force Majeure</h2>
-<p>Mercedes Service Abu Dhabi shall not be held responsible for any delay, interruption, or failure to perform its services where such delay or failure results from events beyond our reasonable control. These events may include, but are not limited to, natural disasters, severe weather, fire, government actions, labour disputes, power outages, supply chain disruptions, pandemics, or other unforeseen circumstances. We will make reasonable efforts to resume normal operations as soon as practicable.</p>
-<h2 id="feedback-and-complaints">Feedback and Complaints</h2>
-<p>We value customer feedback and continuously strive to improve the quality of our services and customer experience. If you have any questions, concerns, or complaints regarding our services or your experience with our website, we encourage you to contact us using the details provided on this website. We will make reasonable efforts to review and respond to all enquiries promptly and professionally.</p>
-<h2 id="right-to-refuse-service">Right to Refuse Service</h2>
-<p>Mercedes Service Abu Dhabi reserves the right to refuse, suspend, or discontinue services where reasonably necessary. This may include situations involving unsafe vehicle conditions, abusive or inappropriate behaviour, fraudulent activity, unlawful requests, failure to comply with these Terms and Conditions, or any circumstance that may compromise the safety of our staff, customers, or business operations.</p>
-<h2 id="vehicle-pickup-and-delivery">Vehicle Pickup and Delivery</h2>
-<p>Where pickup and delivery services are offered, customers are responsible for ensuring that the vehicle is legally accessible and that accurate collection and delivery information is provided. Service availability may vary depending on location, scheduling, and operational requirements.</p>
-<h2 id="privacy">Privacy</h2>
-<p>Your use of this website is also governed by our Privacy Policy. By using this website, you acknowledge that any personal information submitted through our contact forms, live chat, or email communications will be handled in accordance with our Privacy Policy.</p>
-<h2 id="changes-to-these-terms-and-conditions">Changes to These Terms and Conditions</h2>
-<p>We reserve the right to modify or update these Terms and Conditions at any time to reflect changes in our business practices, legal requirements, or website functionality. Updated versions will be published on this page together with the revised “Last Updated” date. Continued use of the website after any updates constitutes acceptance of the revised Terms and Conditions.</p>
-<h2 id="governing-law">Governing Law</h2>
-<p>These Terms and Conditions shall be governed by and interpreted in accordance with the applicable laws of the United Arab Emirates. Any disputes arising from the use of this website shall be subject to the jurisdiction of the competent courts within the United Arab Emirates, unless otherwise required by applicable law.</p>
-<h2 id="contact-us">Contact Us</h2>
-<p>If you have any questions regarding these Terms and Conditions or the use of our website, please visit our <a href={link('contact/')}>contact us page</a>. We will make reasonable efforts to respond to your enquiry as promptly as possible.</p>
-<h2 id="entire-agreement">Entire Agreement</h2>
-<p>These Terms and Conditions, together with our Privacy Policy and any other legal notices published on this website, constitute the entire agreement between you and Mercedes Service Abu Dhabi regarding your use of the website. If any provision of these Terms and Conditions is found to be invalid or unenforceable, the remaining provisions shall continue in full force and effect.</p>
-</article>
-</div></section>
+<Base book={link('contact-us/#estimate')} title="Terms and Conditions | Website, Quotes and Workshop Terms" description="The terms for using this website and for requests, written quotes, approvals, parts, warranty, payment and car collection at our independent workshop.">
+  <PageHero title="Terms and Conditions" lead="How this website may be used, and how we handle your requests, quotes, approvals, payment and your car while we have it."><p class="updated">Last updated 4 December 2026</p></PageHero>
+  <LegalBody sections={sections} />
 </Base>

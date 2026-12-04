@@ -6,6 +6,7 @@ import Pic from '../components/Pic.astro';
 import Scene from '../components/Scene.astro';
 import HeroBand from '../components/HeroBand.astro';
 import Ticks from '../components/Ticks.astro';
+import Cta from '../components/Cta.astro';
 import Numbers from '../components/Numbers.astro';
 import Gauge from '../components/Gauge.astro';
 import DataTable from '../components/DataTable.astro';
@@ -17,7 +18,7 @@ import BookBand from '../components/BookBand.astro';
 import Head from '../components/Head.astro';
 import { BIZ } from '../data/business';
 import { readCopy, signsTable, hasUrgency } from '../lib/copy';
-import { link, faqSchema, WA_BOOK, type Faq } from '../lib/links';
+import { link, lower, faqSchema, WA_BOOK, type Faq } from '../lib/links';
 
 const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
 const systems = services.flatMap((s) => {
@@ -85,14 +86,14 @@ const checks = [
   ['paint', 'Body and paint', 'Panel gaps and clear coat condition'],
 ];
 ---
-<Base title="Mercedes Repair Abu Dhabi | Expert Mercedes Service Workshop" description="Mercedes repair in Abu Dhabi, Musaffah M-37. 360-degree check with a written quote, 23 mechanics, up to 35% off repairs. Book in 60 seconds." current="home" schema={[faqSchema(faqs)]}>
+<Base title="Mercedes Service & Repair Abu Dhabi | Musaffah Workshop" description="Mercedes service and repair in Abu Dhabi at our Musaffah M-37 workshop: 360-degree check, written quote, 23 mechanics and up to 35% off repairs." current="home" schema={[faqSchema(faqs)]}>
 
   <section class="hero">
     <div class="wrap hero__grid">
       <div class="hero__text">
-        <h1><span class="ln"><span>Mercedes</span></span><span class="ln"><span>Repair</span></span><span class="ln ln--red"><span>Abu Dhabi</span></span></h1>
+        <h1><span class="ln"><span>Mercedes Service</span></span><span class="ln"><span>&amp; Repair <em>Abu&nbsp;Dhabi</em></span></span></h1>
         <p class="lead">A full check of your Mercedes, a price in writing, and work that starts when you say yes. Engine to paint, at one workshop in Musaffah M-37.</p>
-        <div class="btns"><a class="btn" href="#estimate">Book in 60 seconds <Icon name="arrow" /></a><a class="btn btn--wa" href={WA_BOOK} target="_blank" rel="noopener"><Icon name="wa" />WhatsApp</a></div>
+        <div class="btns"><a class="btn" href={`tel:${BIZ.tel}`}><Icon name="phone" />Call now</a><a class="btn btn--wa" href={WA_BOOK} target="_blank" rel="noopener"><Icon name="wa" />WhatsApp</a></div>
       </div>
       <Scene name="gt" label="3D Mercedes-AMG GT, drag to rotate" class="hero__scene" color="0xc4282c" parts={parts} repair intro>
         <div class="swatches" role="group" aria-label="Change the car colour">{colours.map(([n, c], i) => <button type="button" data-paint={c} aria-pressed={i === 0 ? 'true' : 'false'} style={`--c:${c}`} title={n}><span class="sr">{n}</span></button>)}</div>
@@ -101,11 +102,12 @@ const checks = [
     <HeroBand />
   </section>
 
-  <section class="sec" id="services"><div class="wrap">
+  <section class="sec" id="services"><div class="wrap" data-wa-scope>
     <Head title="Mercedes service Abu Dhabi drivers rely on" text="Nine jobs with their own page: what fails, how it is fixed and what to ask before you pay." />
     <div class="svc">{services.map((s) => (
-      <a href={link(`${s.id}/`)} class="rv" data-tilt><span class="svc__pic"><Pic name={s.data.photo} width={800} sizes="(max-width: 700px) 100vw, 400px" /></span><Pic name={`part-${s.data.part}`} width={240} class="svc__part" /><span class="svc__body"><h3>Mercedes {s.data.short}</h3><p>{s.data.blurb}</p><ul>{jobsOf(s).map((j) => <li set:html={j} />)}</ul><b>View service <Icon name="arrow" /></b></span></a>
+      <a href={link(`${s.id}/`)} class="rv" data-tilt data-wa-topic={lower(s.data.short)}><span class="svc__pic"><Pic name={s.data.photo} width={800} sizes="(max-width: 700px) 100vw, 400px" /></span><Pic name={`part-${s.data.part}`} width={240} class="svc__part" /><span class="svc__body"><h3>Mercedes {s.data.short}</h3><p>{s.data.blurb}</p><ul>{jobsOf(s).map((j) => <li set:html={j} />)}</ul><b>View service <Icon name="arrow" /></b></span></a>
     ))}</div>
+    <Cta text="Point at a service to ask us about it, or call the workshop." />
   </div></section>
 
   <section class="sec sec--paper"><div class="wrap">
@@ -116,12 +118,13 @@ const checks = [
     <Numbers />
   </div></section>
 
-  <section class="sec sec--ink checksec" id="check"><div class="wrap">
+  <section class="sec sec--ink checksec" id="check"><div class="wrap" data-wa-scope>
     <Head title="The 360-degree check, part by part" text="Every point below is looked at before you get a price. Pick one and the car turns to it." />
     <div class="check" data-checks>
       <div class="check__stick"><Scene name="gt" label="See-through Mercedes-AMG GT showing each inspection point, drag to rotate" class="check__scene" color="0xc4282c" look="glass" focusable parts={checks.map(([key, label]) => ({ key, label }))} /></div>
-      <ol class="checks">{checks.map(([key, label, text], i) => <li data-focus={key} class:list={{ on: i === 0 }}><i>{String(i + 1).padStart(2, '0')}</i><b>{label}</b><small>{text}</small></li>)}</ol>
+      <ol class="checks">{checks.map(([key, label, text], i) => <li data-focus={key} data-wa-topic={`the ${lower(label)} check`} class:list={{ on: i === 0 }}><i>{String(i + 1).padStart(2, '0')}</i><b>{label}</b><small>{text}</small></li>)}</ol>
     </div>
+    <Cta dark text="Want this check on your car? Ask about the point you picked." />
   </div></section>
 
   <section class="sec" id="signs"><div class="wrap">
@@ -134,7 +137,7 @@ const checks = [
     <div class="packs">{packages.map((p) => <article class:list={['rv', { 'is-main': p.main }]} data-tilt><Pic name={p.photo} width={800} sizes="(max-width: 900px) 100vw, 420px" /><div><h3>{p.name}</h3><Ticks items={p.items} /><a class:list={['btn', { 'btn--ghost': !p.main }]} href="#estimate">Ask the price</a></div></article>)}</div>
   </div></section>
 
-  <section class="sec"><div class="wrap"><Head title="Why choose us for Mercedes repair in Abu Dhabi" /><div class="feats">{why.map(([i, t, x]) => <article class="rv" data-tilt><i><Icon name={i} /></i><h3>{t}</h3><p>{x}</p></article>)}</div></div></section>
+  <section class="sec"><div class="wrap"><Head title="Why choose us for Mercedes repair in Abu Dhabi" /><div class="feats">{why.map(([i, t, x]) => <article class="rv" data-tilt><i><Icon name={i} /></i><h3>{t}</h3><p>{x}</p></article>)}</div><Cta text="See the difference for yourself. Book your car in today." /></div></section>
 
   <section class="sec sec--ink" id="models"><div class="wrap">
     <Head title="Mercedes models our mechanics work on" text={`If your model is not listed, call ${BIZ.phone}.`} />
@@ -149,6 +152,7 @@ const checks = [
   <section class="sec sec--paper"><div class="wrap">
     <Head title="Why Abu Dhabi heat calls for a Mercedes specialist" text='Factory service intervals assume moderate climates. Summers here pass 45°C. UAE heat speeds up the chemical reactions inside a battery, and <a href="https://gulfnews.com/uae/selling-your-car-in-uae-how-summer-heat-damage-can-slash-resale-value-and-what-owners-can-do-1.500625441" target="_blank" rel="noopener">Gulf News reports</a> most batteries here last only a couple of years.' />
     <DataTable head={['Component', 'In the UAE', 'What we check']} rows={heat} />
+    <Cta text="Summer coming? Book a heat check before the temperature peaks." topic="a summer heat check" />
   </div></section>
 
   <section class="sec"><div class="wrap"><div class="duo">
@@ -158,7 +162,7 @@ const checks = [
 
   <section class="sec sec--paper" id="reviews"><div class="wrap"><Reviews /></div></section>
   <section class="sec sec--ink" id="areas"><div class="wrap"><Head title="Areas we serve across Abu Dhabi" text="Every distance below is measured to our door in Musaffah M-37. Free pickup and drop-off by driver comes with a service contract." /><Areas /></div></section>
-  <section class="sec" id="faq"><div class="wrap"><Head title="Frequently asked questions" /><FaqList items={faqs} /></div></section>
+  <section class="sec" id="faq"><div class="wrap"><Head title="Frequently asked questions" /><FaqList items={faqs} /><Cta text="Question not answered here? Ask the workshop directly." /></div></section>
   <BookBand title="Book your Mercedes service in Abu Dhabi today" text="Send the model and the symptom. You get a 360-degree check and a written quote before any work starts." />
   <section class="sec" id="visit"><div class="wrap"><Visit /></div></section>
 </Base>

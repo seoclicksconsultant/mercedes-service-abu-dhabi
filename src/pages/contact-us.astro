@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import EstimateForm from '../components/EstimateForm.astro';
+import Icon, { type IconName } from '../components/Icon.astro';
+import Visit from '../components/Visit.astro';
+import Areas from '../components/Areas.astro';
+import Head from '../components/Head.astro';
+import Pic from '../components/Pic.astro';
+import Steps from '../components/Steps.astro';
+import Ticks from '../components/Ticks.astro';
+import { BIZ } from '../data/business';
+import { WA_BOOK, link } from '../lib/links';
+
+// Phone and WhatsApp appear once, in the hero. The sections below point back to them in words.
+const next = [
+  { title: 'We reply', text: 'A member of the workshop team answers your call, message or form and asks anything we still need to know.' },
+  { title: 'We look at the car', text: 'You bring the car in, or our driver collects it if you have a service contract. Every car gets a 360-degree check first.' },
+  { title: 'You get a written quote', text: 'The quote lists the work, the parts and the price. Nothing starts until you approve it.' },
+  { title: 'We keep you posted', text: 'If we find anything else, we stop and ask you first. You are told when the car is ready and washed.' },
+];
+const which: [IconName, string, string][] = [
+  ['phone', 'Warning light on, or the car will not start', 'Call us. A person answers, and we can tell you whether the car is safe to drive in.'],
+  ['wa', 'A noise, a leak or a warning message', 'Send it on WhatsApp. A short video of the noise or a photo of the dashboard helps us judge it before you come in.'],
+  ['mail', 'Service history, a second opinion or a contract', 'Email suits longer requests and documents, such as previous invoices or another workshop’s quote.'],
+  ['doc', 'A price for a planned job', 'Use the form on this page. It asks for exactly what we need to give you a price.'],
+];
+const ready = ['Model and year, for example GLE 450, 2022', 'Mileage', 'Chassis number (VIN), found on your registration card', 'What the car is doing, and since when', 'A photo of any warning light or message', 'Previous invoices, if the problem has come back'];
+---
+<Base title="Contact Us | Call, WhatsApp, Email or Visit the Workshop" description="Call, WhatsApp, email or send the form. What happens after you get in touch, the best way to reach us for each kind of problem, opening hours and directions." current="contact">
+  <section class="chero"><Pic name="work-2" width={1200} sizes="100vw" class="chero__bg" eager /><div class="wrap chero__grid">
+    <div>
+      <h1>Contact us</h1>
+      <p class="lead">Talk to the people who will work on your car. Tell us the model and what it is doing, and you get a written quote before any work starts.</p>
+      <div class="reach">
+        <a href={`tel:${BIZ.tel}`} data-tilt><i><Icon name="phone" /></i><span><small>Call</small><b>{BIZ.phone}</b></span></a>
+        <a href={WA_BOOK} target="_blank" rel="noopener" data-tilt><i class="is-wa"><Icon name="wa" /></i><span><small>WhatsApp</small><b>Same number</b></span></a>
+        <a href={`mailto:${BIZ.email}`} data-tilt><i><Icon name="mail" /></i><span><small>Email</small><b>{BIZ.email}</b></span></a>
+        <a href={BIZ.map} target="_blank" rel="noopener" data-tilt><i><Icon name="pin" /></i><span><small>Workshop</small><b>Plot No. 69, Musaffah M-37</b></span></a>
+      </div>
+      <p class="chero__note"><Icon name="clock" />Workshop open Mon–Sat 9 AM–10 PM, Sun 9 AM–7 PM. Customer support is available 24/7.</p>
+    </div>
+    <div><EstimateForm /></div>
+  </div></section>
+
+  <section class="sec"><div class="wrap"><Head title="What happens after you get in touch" text="The same four steps for every car, whether it needs an oil change or a gearbox." /><Steps items={next} /></div></section>
+
+  <section class="sec sec--paper"><div class="wrap">
+    <Head title="The quickest way to reach us for your problem" text="Use the number at the top of this page for calls and WhatsApp." />
+    <div class="feats feats--4">{which.map(([i, t, x]) => <article class="rv"><i><Icon name={i} /></i><h3>{t}</h3><p>{x}</p></article>)}</div>
+  </div></section>
+
+  <section class="sec"><div class="wrap"><div class="split">
+    <div class="prose rv" data-rv="left">
+      <h2>Have these ready and we can price it faster</h2>
+      <p>None of this is required. Each detail helps us check the parts for your exact car and give you a firmer price before you come in.</p>
+      <Ticks items={ready} />
+    </div>
+    <div class="prose rv" data-rv="right">
+      <h2>Who you will be talking to</h2>
+      <p>Your message goes to the workshop in Musaffah, not to a call centre. The team has worked on Mercedes cars here since June 2016, with 23 mechanics on a 2,800 square metre floor.</p>
+      <p>We are an independent workshop, not a Mercedes-Benz dealer. You can read more <a href={link('about-us/')}>about us</a>, or see what customers say in our <a href={BIZ.map} target="_blank" rel="noopener">{BIZ.reviews} Google reviews</a>, rated {BIZ.rating}.</p>
+      <h3>Already a customer?</h3>
+      <p>If something about a recent job is not right, tell us with your invoice number and a senior member of the team will look into it. If you were happy, a <a href={BIZ.writeReview} target="_blank" rel="noopener">Google review</a> helps other owners find us.</p>
+    </div>
+  </div></div></section>
+
+  <section class="sec sec--paper"><div class="wrap"><Visit call={false} /></div></section>
+  <section class="sec sec--ink" id="areas"><div class="wrap"><Head title="How far you are from the workshop" /><Areas /></div></section>
+</Base>

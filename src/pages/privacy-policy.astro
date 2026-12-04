@@ -1,176 +1,100 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import LegalBody, { type LegalSection } from '../components/LegalBody.astro';
 import { link } from '../lib/links';
+
+const contact = link('contact-us/');
+const terms = link('terms-conditions/');
+const sections: LegalSection[] = [
+  { id: 'summary', h: 'The short version', html: `
+<ul>
+  <li>We only ask for what we need to answer you and look after your car: your name, a mobile number, the car and what it is doing.</li>
+  <li>We do not sell your details, rent them out or use them for anyone else's advertising.</li>
+  <li>This website does not use analytics, advertising trackers or its own cookies.</li>
+  <li>You can ask to see, correct or delete what we hold about you at any time.</li>
+</ul>` },
+  { id: 'who-we-are', h: 'Who is responsible for your data', html: `
+<p>This website is run by Al Zaabi Autocare, an independent car workshop in the United Arab Emirates that has worked on cars since June 2016. In this policy, "we", "us" and "our" mean Al Zaabi Autocare. We decide how the personal data described here is used, which makes us its controller under UAE law.</p>
+<p>This policy covers personal data collected through this website and the conversations that start from it, by phone, WhatsApp or email. It does not cover other websites, including the ones we link to.</p>` },
+  { id: 'what-we-collect', h: 'What we collect', html: `
+<h3>What you give us</h3>
+<p>The estimate form asks for:</p>
+<ul>
+  <li>Your name</li>
+  <li>Your mobile number</li>
+  <li>Your Mercedes model and year (optional)</li>
+  <li>The service you need</li>
+  <li>What the car is doing, in your own words (optional)</li>
+</ul>
+<p>When you call, message us on WhatsApp or send an email, we also receive your phone number or email address and anything you choose to send, such as photos of a warning light or a previous invoice.</p>
+<h3>What we collect when you bring the car in</h3>
+<p>To carry out and record the work, we keep details such as the chassis number (VIN), registration plate, mileage, the work you approved, the parts fitted and your invoice. This is the record that protects your service history and your warranty position.</p>
+<h3>What we do not ask for</h3>
+<p>We never ask for card numbers, bank details, passwords or Emirates ID numbers through this website, by WhatsApp or by email. If someone claiming to be us asks for them, do not reply, and tell us through the <a href="${contact}">contact page</a>.</p>` },
+  { id: 'how-we-use-it', h: 'How we use it, and why we are allowed to', html: `
+<p>We use your details only for the purposes below. Each one has a lawful basis under the UAE Personal Data Protection Law (Federal Decree-Law No. 45 of 2021).</p>
+<div class="table"><table>
+  <thead><tr><th>What we do</th><th>Why we are allowed to</th></tr></thead>
+  <tbody>
+    <tr><td>Reply to your request and give you a price</td><td>You asked us to, and we need the details to answer</td></tr>
+    <tr><td>Book the car in, arrange pickup and tell you when it is ready</td><td>Needed to provide the service you asked for</td></tr>
+    <tr><td>Ask you before doing any work that was not in the quote</td><td>Needed to provide the service, and to protect you</td></tr>
+    <tr><td>Keep invoices and job records</td><td>UAE accounting and tax rules, and our ability to answer warranty claims</td></tr>
+    <tr><td>Send service reminders or offers</td><td>Only if you agree. You can stop them at any time</td></tr>
+  </tbody>
+</table></div>
+<p>We do not make decisions about you by automated means alone, and we do not build marketing profiles.</p>` },
+  { id: 'who-sees-it', h: 'Who sees your data', html: `
+<p>Inside the workshop, only the staff who handle your booking and your car see your details. Outside it, your data may pass through:</p>
+<ul>
+  <li><strong>Our email and messaging providers</strong>, which deliver your form, emails and WhatsApp messages to us.</li>
+  <li><strong>Our website host</strong>, which stores the website files and keeps short technical logs (see below).</li>
+  <li><strong>Parts suppliers</strong>, who may receive your VIN so the right part is ordered. They do not receive your name or number.</li>
+  <li><strong>Government bodies</strong>, only where the law requires it.</li>
+</ul>
+<p>We do not sell or rent personal data, and we do not share it with other businesses for their own marketing.</p>` },
+  { id: 'website-technology', h: 'Cookies and what the website loads', html: `
+<p>This website does not set its own cookies and does not run analytics or advertising trackers. Some parts of the page come from outside services, and loading them sends your device's IP address and browser details to that service:</p>
+<ul>
+  <li><strong>Google Fonts</strong> provides the typeface used on the site.</li>
+  <li><strong>Google Maps</strong> shows the embedded maps and directions. Google may set its own cookies when a map loads.</li>
+  <li><strong>WhatsApp</strong>, owned by Meta, opens only when you tap a WhatsApp button.</li>
+  <li><strong>Our website host</strong> records basic request logs, such as IP address, time and page, to keep the site secure and working.</li>
+</ul>
+<p>These providers handle that data under their own privacy policies. You can block third-party cookies in your browser settings. The site still works, although maps may not load.</p>` },
+  { id: 'how-long', h: 'How long we keep it', html: `
+<ul>
+  <li><strong>Requests that do not become a booking:</strong> deleted within 12 months.</li>
+  <li><strong>Invoices and job records:</strong> kept for as long as UAE accounting and tax rules require, so your service history can be proved when you sell the car or make a warranty claim.</li>
+  <li><strong>Marketing consent:</strong> kept until you withdraw it.</li>
+</ul>
+<p>When we no longer need the data, we delete it or remove anything that identifies you.</p>` },
+  { id: 'keeping-it-safe', h: 'How we keep it safe', html: `
+<p>The website is served over HTTPS, so what you type into the form is encrypted on its way to us. Inside the workshop, only the staff who need customer records can open them, and those records are protected by passwords. No system is completely secure, so if a breach puts your data at risk, we will tell you and the authorities as the law requires.</p>` },
+  { id: 'outside-the-uae', h: 'Data stored outside the UAE', html: `
+<p>Some of our providers, such as email, messaging and website hosting, store data on servers outside the UAE. We use well-known providers that protect data to a standard the UAE Personal Data Protection Law accepts, and we send them only what the service needs.</p>` },
+  { id: 'your-rights', h: 'Your rights', html: `
+<p>Under the UAE Personal Data Protection Law you can ask us to:</p>
+<ul>
+  <li>Tell you what personal data we hold about you and how we use it</li>
+  <li>Give you a copy of it, or send it to someone else</li>
+  <li>Correct anything that is wrong or out of date</li>
+  <li>Delete it, unless the law requires us to keep it (invoices, for example)</li>
+  <li>Stop or limit how we use it</li>
+  <li>Stop sending you reminders and offers</li>
+</ul>
+<p>To make a request, use the <a href="${contact}">contact page</a> and tell us which right you want to use. We may ask you to confirm your identity first so we never hand your data to someone else. We reply within 30 days. Requests are free.</p>
+<p>If you are not happy with our answer, you can complain to the UAE Data Office.</p>` },
+  { id: 'children', h: 'Children', html: `
+<p>Our services are for car owners and drivers, and we do not knowingly collect data from anyone under 18. If you think a child has sent us their details, let us know and we will delete them.</p>` },
+  { id: 'changes', h: 'Changes to this policy', html: `
+<p>If we change how we handle data, for example when a new form provider is added, we will update this page and the date at the top. If a change affects data we already hold about you, we will tell you before it applies.</p>` },
+  { id: 'questions', h: 'Questions about your data', html: `
+<p>For any question about this policy or your data, use the <a href="${contact}">contact page</a>. Please write "Privacy" in your message so it reaches the right person. The rules for using the website and booking work are in our <a href="${terms}">Terms and Conditions</a>.</p>` },
+];
 ---
-<Base book={link('contact/#estimate')} title="Privacy Policy | Mercedes Service Abu Dhabi" description="What Mercedes Service Abu Dhabi collects when you contact us or use this website, why we hold it, who it is shared with, and how to ask us to delete it.">
-<PageHero crumb="Privacy Policy" title="Privacy Policy" lead="What we collect when you contact us or use this website, why we hold it, who it is shared with, and how to ask us to delete it."><p class="updated">Last updated 2 December 2026 · Applies to Mercedes Service Abu Dhabi, run by Al Zaabi Autocare, Plot No. 69, Musaffah M-37, Abu Dhabi</p></PageHero>
-<section class="sec"><div class="wrap legal">
-<aside class="toc"><b>On this page</b>
-<ol>
-      <li><a href="#introduction">Introduction</a></li>
-      <li><a href="#information-we-collect">Information We Collect</a></li>
-      <li><a href="#information-we-do-not-collect">Information We Do Not Collect</a></li>
-      <li><a href="#how-we-collect-your-information">How We Collect Your Information</a></li>
-      <li><a href="#why-we-collect-your-information">Why We Collect Your Information</a></li>
-      <li><a href="#legal-basis-for-processing-information">Legal Basis for Processing Information</a></li>
-      <li><a href="#how-we-protect-your-information">How We Protect Your Information</a></li>
-      <li><a href="#information-sharing">Information Sharing</a></li>
-      <li><a href="#data-retention">Data Retention</a></li>
-      <li><a href="#cookies-and-website-technologies">Cookies and Website Technologies</a></li>
-      <li><a href="#third-party-services">Third-Party Services</a></li>
-      <li><a href="#your-privacy-rights">Your Privacy Rights</a></li>
-      <li><a href="#children-s-privacy">Children’s Privacy</a></li>
-      <li><a href="#international-data-transfers">International Data Transfers</a></li>
-      <li><a href="#links-to-third-party-websites">Links to Third-Party Websites</a></li>
-      <li><a href="#changes-to-this-privacy-policy">Changes to This Privacy Policy</a></li>
-      <li><a href="#contact-us">Contact Us</a></li>
-      <li><a href="#consent">Consent</a></li>
-      </ol>
-</aside>
-<article class="prose">
-<h2 id="introduction">Introduction</h2>
-<p>Mercedes Service Abu Dhabi, run by Al Zaabi Autocare (“we,” “our,” or “us”), values your privacy and is committed to protecting the personal information you share with us through our website. This Privacy Policy explains what information we collect, how we use it, how we protect it, and the choices you have regarding your personal information.</p>
-<p>This Privacy Policy applies only to information collected through the Mercedes Service Abu Dhabi website and any communication initiated through our online contact forms, live chat, or email. It does not apply to third-party websites or services that may be linked from our website.</p>
-<p>By using our website or submitting your information through our contact forms or live chat, you agree to the practices described in this Privacy Policy.</p>
-<h2 id="information-we-collect">Information We Collect</h2>
-<p>At Mercedes Service Abu Dhabi, we only collect the personal information necessary to respond to your enquiries and provide our automotive services. We believe in collecting only the minimum amount of information required to deliver a smooth customer experience. The information you share with us is provided voluntarily and is handled responsibly in accordance with this Privacy Policy.</p>
-<p>The information we may collect includes:</p>
-<ul>
-  <li>Full Name</li>
-  <li>Email Address</li>
-  <li>Mobile Number</li>
-</ul>
-<p>We do not collect payment information, government-issued identification numbers, financial details, or other sensitive personal information through our website.</p>
-<h2 id="information-we-do-not-collect">Information We Do Not Collect</h2>
-<p>We are committed to collecting only the information necessary to respond to your enquiries and provide our services. We do not intentionally collect unnecessary or sensitive personal information through our website. Our online forms are designed to request only the details required for customer communication and service enquiries.</p>
-<p>We do not knowingly collect:</p>
-<ul>
-  <li>Payment or credit card information</li>
-  <li>Government-issued identification numbers</li>
-  <li>Bank account information</li>
-  <li>Health or medical information</li>
-  <li>Sensitive personal information unless required by applicable law</li>
-</ul>
-<h2 id="how-we-collect-your-information">How We Collect Your Information</h2>
-<p>We collect personal information only when you choose to communicate with us through our website or other available contact methods. The information you provide helps us understand your service requirements and respond efficiently. We do not gather personal information without your knowledge or permission.</p>
-<p>Your information may be collected when you:</p>
-<ul>
-  <li>Submit a Request Service Estimate form</li>
-  <li>Start a conversation through the website live chat</li>
-  <li>Contact us via email</li>
-  <li>Communicate with our customer support team</li>
-</ul>
-<p>Providing your information is entirely voluntary. However, if you choose not to provide the requested details, we may be unable to respond to your enquiry or provide the requested services.</p>
-<p>We encourage you to provide accurate and up-to-date information when contacting us. If your contact details change, you may notify us so we can update our records and continue communicating with you effectively.</p>
-<h2 id="why-we-collect-your-information">Why We Collect Your Information</h2>
-<p>The information you provide enables us to deliver timely, professional, and efficient customer support. We use your details only for purposes directly related to our automotive services and customer communication. Your personal information is never used for purposes that are inconsistent with this Privacy Policy.</p>
-<p>We may use your information to:</p>
-<ul>
-  <li>Respond to your enquiries</li>
-  <li>Provide service estimates</li>
-  <li>Contact you regarding your requested automotive services</li>
-  <li>Schedule appointments</li>
-  <li>Provide customer support</li>
-  <li>Follow up on service requests</li>
-  <li>Improve our customer experience</li>
-  <li>Maintain internal business records</li>
-</ul>
-<p>We do not sell, rent, or trade your personal information to third parties for their marketing purposes.</p>
-<h2 id="legal-basis-for-processing-information">Legal Basis for Processing Information</h2>
-<p>We process personal information only when there is a lawful reason to do so. Our data handling practices are designed to comply with applicable privacy laws and industry standards where relevant. The legal basis for processing may vary depending on how you interact with our website and services.</p>
-<p>Where applicable, we process your personal information based on one or more of the following legal grounds:</p>
-<ul>
-  <li>Your consent when submitting forms</li>
-  <li>Our legitimate business interests in responding to customer enquiries</li>
-  <li>Compliance with applicable legal obligations</li>
-  <li>Performance of a service requested by you</li>
-</ul>
-<h2 id="how-we-protect-your-information">How We Protect Your Information</h2>
-<p>Protecting your personal information is an important part of our business operations. We implement reasonable administrative, technical, and organisational safeguards to reduce the risk of unauthorised access, misuse, loss, or disclosure.</p>
-<p>Our website uses secure technologies to help protect information transmitted through our contact forms and live chat. Access to customer information is limited to authorised personnel who require it to perform their responsibilities.</p>
-<p>Our security measures may include:</p>
-<ul>
-  <li>Secure website technologies, including HTTPS encryption (TLS/SSL) where applicable</li>
-  <li>Restricted access to customer information</li>
-  <li>Internal access controls</li>
-  <li>Regular security monitoring</li>
-  <li>Internal confidentiality procedures</li>
-</ul>
-<p>While we make every reasonable effort to safeguard your personal information, no method of transmitting or storing data electronically can be guaranteed to be completely secure. Accordingly, we cannot guarantee absolute security.</p>
-<h2 id="information-sharing">Information Sharing</h2>
-<p>We respect your privacy and do not disclose your personal information unnecessarily. Information is shared only when required to support our business operations or comply with legal obligations. Whenever information is shared, we take reasonable steps to ensure appropriate confidentiality measures are maintained.</p>
-<p>Your information may only be shared when necessary:</p>
-<ul>
-  <li>With trusted service providers assisting our business operations</li>
-  <li>When required by applicable laws or legal authorities</li>
-  <li>To protect our legal rights or investigate fraudulent activity</li>
-  <li>During business restructuring where legally permitted</li>
-</ul>
-<p>All third parties are expected to maintain appropriate confidentiality and security standards when handling your information.</p>
-<h2 id="data-retention">Data Retention</h2>
-<p>We retain personal information only for as long as it is reasonably necessary to fulfil the purposes described in this Privacy Policy. The retention period may vary depending on legal, operational, and business requirements. Once your information is no longer required, we take appropriate steps to remove or anonymise it securely.</p>
-<p>Your personal information may be retained to:</p>
-<ul>
-  <li>Respond to your enquiry</li>
-  <li>Deliver requested services</li>
-  <li>Meet legal or regulatory obligations</li>
-  <li>Resolve disputes</li>
-  <li>Maintain business records</li>
-</ul>
-<p>When retention is no longer necessary, personal information is securely deleted or anonymised where appropriate.</p>
-<h2 id="cookies-and-website-technologies">Cookies and Website Technologies</h2>
-<p>Our website may use cookies and similar technologies to improve website performance and enhance your browsing experience. These technologies help us better understand how visitors interact with our website without identifying individuals unless they voluntarily provide information. You can manage your cookie preferences through your browser settings at any time.</p>
-<p>Cookies may help us:</p>
-<ul>
-  <li>Remember your website preferences</li>
-  <li>Improve website performance</li>
-  <li>Analyse visitor traffic and website usage</li>
-  <li>Enhance website functionality</li>
-  <li>Support website security</li>
-  <li>Improve your overall browsing experience</li>
-</ul>
-<p>Most modern web browsers allow you to accept, reject, or delete cookies through your browser settings. Disabling certain cookies may affect the functionality of some parts of the website.</p>
-<h2 id="third-party-services">Third-Party Services</h2>
-<p>To improve the functionality of our website and customer support services, we may use carefully selected third-party service providers. These providers may assist with services such as live chat, website analytics, hosting, or communication tools. We work with providers that are expected to maintain appropriate privacy and security standards.</p>
-<p>While we carefully select third-party providers, their services operate under their own privacy policies and terms of use. We encourage you to review the privacy policies of any third-party platforms you interact with through our website.</p>
-<p>Third-party services may include:</p>
-<ul>
-  <li>Live chat platforms</li>
-  <li>Website analytics tools</li>
-  <li>Website hosting providers</li>
-  <li>Customer communication services</li>
-</ul>
-<p>We encourage users to review the privacy policies of any third-party services they may interact with through our website.</p>
-<h2 id="your-privacy-rights">Your Privacy Rights</h2>
-<p>We believe that individuals should have reasonable control over their personal information. Depending on your country of residence and applicable privacy laws, you may have certain rights regarding the information we hold about you. We will make reasonable efforts to respond to valid requests within the timeframes required by applicable laws.</p>
-<p>You may have the right to:</p>
-<ul>
-  <li>Request access to your personal information</li>
-  <li>Request correction of inaccurate information</li>
-  <li>Request deletion of your personal information</li>
-  <li>Request restriction of certain processing activities</li>
-  <li>Withdraw consent where processing relies on consent</li>
-  <li>Object to certain processing activities where permitted by law</li>
-</ul>
-<p>To exercise any of these rights, please contact us using the contact information provided below.</p>
-<h2 id="children-s-privacy">Children’s Privacy</h2>
-<p>Our website and services are intended for adults seeking automotive repair and maintenance services. We do not knowingly collect personal information from individuals under the age of 18. If we become aware that information has been submitted by a child without appropriate consent, we will take reasonable steps to remove that information from our records.</p>
-<p>If you believe a child has provided us with personal information, please contact us so we can investigate and take appropriate action.</p>
-<h2 id="international-data-transfers">International Data Transfers</h2>
-<p>Depending on the technologies and service providers used to operate our website, your personal information may be processed or stored in locations outside your country of residence. Whenever such transfers occur, we take reasonable steps to ensure appropriate safeguards are implemented. Our goal is to maintain a level of protection consistent with applicable privacy laws.</p>
-<p>We work with trusted service providers that are expected to handle personal information responsibly and securely.</p>
-<h2 id="links-to-third-party-websites">Links to Third-Party Websites</h2>
-<p>For your convenience, our website may contain links to third-party websites, applications, or online resources. These external websites operate independently and are not controlled by Mercedes Service Abu Dhabi. We are not responsible for their privacy practices, security measures, or content.</p>
-<p>We recommend reviewing the privacy policies of any third-party websites before providing personal information.</p>
-<h2 id="changes-to-this-privacy-policy">Changes to This Privacy Policy</h2>
-<p>Privacy laws, business practices, and website technologies may change over time. As a result, we may update this Privacy Policy periodically to ensure it remains accurate and reflects our current practices. We encourage visitors to review this page regularly to stay informed about how we protect personal information.</p>
-<p>Any changes will become effective once the updated Privacy Policy is published on this page with a revised “Last Updated” date.</p>
-<h2 id="contact-us">Contact Us</h2>
-<p>If you have any questions, concerns, or requests regarding this Privacy Policy or how your personal information is handled, please visit our <a href={link('contact/')}>contact us page</a>. We are committed to addressing privacy-related enquiries in a timely and professional manner and will make reasonable efforts to respond as soon as possible.</p>
-<h2 id="consent">Consent</h2>
-<p>By accessing and using the Mercedes Service Abu Dhabi website, you acknowledge that you have read and understood this Privacy Policy. By voluntarily submitting your personal information through our website, contact forms, live chat, or email communications, you consent to the collection, use, storage, and protection of your information as described in this Privacy Policy.</p>
-<p>If you do not agree with any part of this Privacy Policy, you should discontinue using the website and refrain from submitting personal information through its available communication channels.</p>
-</article>
-</div></section>
+<Base book={link('contact-us/#estimate')} title="Privacy Policy | How We Handle Your Data" description="What personal data we collect through this website and the workshop, why we need it, who sees it, how long we keep it, and your rights under UAE data law.">
+  <PageHero title="Privacy Policy" lead="What we collect when you contact us or bring your car in, why we need it, who sees it, and how to ask us to change or delete it."><p class="updated">Last updated 4 December 2026</p></PageHero>
+  <LegalBody sections={sections} />
 </Base>

@@ -26,7 +26,7 @@ const services = (await getCollection('services')).sort((a, b) => a.data.order -
       <a href={link('#models')}>Models</a>
       <a href={link('#areas')}>Areas</a>
       <a href={link('about-us/')} aria-current={cur('about')}>About</a>
-      <a href={link('contact/')} aria-current={cur('contact')}>Contact</a>
+      <a href={link('contact-us/')} aria-current={cur('contact')}>Contact</a>
     </nav>
     <a class="header__tel" href={`tel:${BIZ.tel}`}><i><Icon name="phone" /></i><span><small>Call the workshop</small><b>{BIZ.phone}</b></span></a>
     <a class="header__book" href={book}><span>Book now</span><Icon name="arrow" /></a>
@@ -47,7 +47,7 @@ const services = (await getCollection('services')).sort((a, b) => a.data.order -
   <nav aria-label="Mobile" class="drawer__nav">
     <a href={link()}>Home <Icon name="arrow" /></a>
     <details class="drawer__dd"><summary>Services <Icon name="down" /></summary><div class="drawer__tiles">{services.map((s) => <a href={link(`${s.id}/`)}><Pic name={`part-${s.data.part}`} width={144} /><b>{s.data.short}</b></a>)}</div></details>
-    <a href={link('#models')}>Models <Icon name="arrow" /></a><a href={link('#areas')}>Areas <Icon name="arrow" /></a><a href={link('about-us/')}>About <Icon name="arrow" /></a><a href={link('contact/')}>Contact <Icon name="arrow" /></a>
+    <a href={link('#models')}>Models <Icon name="arrow" /></a><a href={link('#areas')}>Areas <Icon name="arrow" /></a><a href={link('about-us/')}>About <Icon name="arrow" /></a><a href={link('contact-us/')}>Contact <Icon name="arrow" /></a>
   </nav>
   <div class="btns"><a class="btn" href={book}>Book now</a><a class="btn btn--wa" href={WA_BOOK} target="_blank" rel="noopener"><Icon name="wa" />WhatsApp</a></div>
   <p class="drawer__info"><Icon name="pin" />{BIZ.address}</p><p class="drawer__info"><Icon name="clock" />Mon–Sat 9 AM–10 PM, Sun 9 AM–7 PM</p>

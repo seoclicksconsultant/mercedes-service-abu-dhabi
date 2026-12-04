@@ -7,7 +7,10 @@ import { link, abs, BUSINESS_ID } from '../lib/links';
 
 interface Props { title: string; description: string; current?: string; schema?: object[]; wa?: string; book?: string }
 const { title, description, current, schema = [], wa, book = '#estimate' } = Astro.props;
+// Self-referencing canonical for every URL: its own clean path, never a query string or hash.
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+// Robots for the whole site. While it is in review it stays out of search; switch to 'index, follow' at launch.
+const robots = 'noindex, nofollow';
 
 const business = {
   '@context': 'https://schema.org', '@type': 'AutoRepair', '@id': BUSINESS_ID,
@@ -32,7 +35,11 @@ const json = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="noindex, nofollow" />
+    <meta name="robots" content={robots} />
+    <!-- Search-style URLs (?s=, ?q=, ?search=, ?query=) are never indexed but their links are still followed.
+         GitHub Pages cannot send an X-Robots-Tag header, so the same rule is applied to the robots meta here;
+         the header itself is set at the server or CDN, see README "Search URLs". -->
+    <script is:inline>(function(){var p=new URLSearchParams(location.search);if(['s','q','search','query'].some(function(k){return p.has(k)})){var m=document.querySelector('meta[name="robots"]');m.content='noindex, '+(/nofollow/.test(m.content)?'nofollow':'follow')}})()</script>
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#0b0c0e" />
     <meta property="og:type" content="website" />

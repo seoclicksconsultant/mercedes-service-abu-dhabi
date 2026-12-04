@@ -47,3 +47,30 @@ Colours and font (Archivo) match alzaabiautocare.com: ink `#0b0c0e`, red `#c4282
 The site sits at the root of its address. Until a custom domain is connected, GitHub Pages adds the repository name, so the workflow sets `SITE_BASE`. With a custom domain, remove that line and set `SITE_URL`.
 
 Pages are `noindex, nofollow` (set in `src/layouts/Base.astro`). `.github/workflows/deploy.yml` builds and publishes to GitHub Pages on a push to `main`. Before the first push, set the repository's Settings → Pages → Source to "GitHub Actions". 
+
+## SEO rules built in
+
+- **Canonical:** every page has a self-referencing canonical built from its own clean path (no query string, no hash). See `src/layouts/Base.astro`.
+- **Search URLs:** any URL with `s`, `q`, `search` or `query` in its query string must send `X-Robots-Tag: noindex, follow`.
+  GitHub Pages cannot add response headers, so for now `Base.astro` rewrites the robots meta to `noindex` on those URLs.
+  Once the site moves to its own domain, set the header at the server or CDN too:
+
+  Cloudflare (Rules → Transform Rules → Modify Response Header), expression:
+  ```
+  any(http.request.uri.args.names[*] in {"s" "q" "search" "query"})
+  ```
+  Set static header `X-Robots-Tag` = `noindex, follow`.
+
+  Nginx:
+  ```
+  if ($args ~* "(^|&)(s|q|search|query)=") { add_header X-Robots-Tag "noindex, follow" always; }
+  ```
+
+  Apache (.htaccess):
+  ```
+  RewriteEngine On
+  RewriteCond %{QUERY_STRING} (^|&)(s|q|search|query)= [NC]
+  RewriteRule .* - [E=SEARCHURL:1]
+  Header always set X-Robots-Tag "noindex, follow" env=SEARCHURL
+  ```
+- **Launch:** change `robots` in `Base.astro` (and `src/pages/contact.astro`) from `noindex, nofollow` to `index, follow`.

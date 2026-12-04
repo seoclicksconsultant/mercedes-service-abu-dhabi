@@ -1,0 +1,10 @@
+---
+// Legal page body: a sticky contents list and the sections it points to.
+export interface LegalSection { id: string; h: string; html: string }
+interface Props { sections: LegalSection[] }
+const { sections } = Astro.props;
+---
+<section class="sec"><div class="wrap legal">
+  <aside class="toc"><b>On this page</b><ol>{sections.map((s) => <li><a href={`#${s.id}`}>{s.h}</a></li>)}</ol></aside>
+  <article class="prose">{sections.map((s) => <><h2 id={s.id}>{s.h}</h2><Fragment set:html={s.html} /></>)}</article>
+</div></section>
