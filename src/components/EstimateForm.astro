@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import Icon from './Icon.astro';
+import { BIZ } from '../data/business';
+interface Props { service?: string; title?: string }
+const { service, title = 'Get your Mercedes estimate' } = Astro.props;
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const options = [...services.map((s) => s.data.short), 'Minor service', 'Major service', 'Service contract', 'Suspension repair', 'Pre-purchase inspection', 'Other'];
+---
+<form class="form" id="estimate" action={BIZ.formEndpoint || undefined} method="post" data-mail={BIZ.email} data-endpoint={BIZ.formEndpoint} novalidate>
+  <h2>{title}</h2>
+  <p>Booking takes 60 seconds. Your request goes to our team by email, and we reply with the scope and a price.</p>
+  <div class="form__grid">
+    <label>Your name<input name="name" autocomplete="name" required placeholder="Full name" /></label>
+    <label>Mobile number<input name="mobile" type="tel" autocomplete="tel" required pattern="[+0-9 \(\)\-]{7,}" placeholder="+971 5X XXX XXXX" /></label>
+    <label>Mercedes model and year<input name="model" placeholder="e.g. GLE 450, 2022" /></label>
+    <label>Service needed<select name="service" required><option value="">Choose a service</option>{options.map((o) => <option selected={o === service}>{o}</option>)}</select></label>
+    <label class="full">What is the car doing?<textarea name="message" rows="3" placeholder="Describe the symptom and any warning messages"></textarea></label>
+  </div>
+  <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" class="form__trap" />
+  <p class="form__err" hidden role="alert"></p>
+  <button class="btn" type="submit"><Icon name="mail" /><span>Send request</span></button>
+  <p class="form__ok" hidden role="status">Thank you. Your request has been sent and the workshop will contact you.</p>
+</form>

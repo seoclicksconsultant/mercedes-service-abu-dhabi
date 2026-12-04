@@ -1,0 +1,117 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Scene from '../components/Scene.astro';
+import Icon from '../components/Icon.astro';
+import Pic from '../components/Pic.astro';
+import Blocks from '../components/Blocks.astro';
+import Gauge from '../components/Gauge.astro';
+import Steps from '../components/Steps.astro';
+import FaqList from '../components/FaqList.astro';
+import DataTable from '../components/DataTable.astro';
+import TipCards from '../components/TipCards.astro';
+import Reviews from '../components/Reviews.astro';
+import BookBand from '../components/BookBand.astro';
+import Head from '../components/Head.astro';
+import HeroBand from '../components/HeroBand.astro';
+import { readCopy, groupItems, hasUrgency, textOf, type Block, type Table, type Section } from '../lib/copy';
+import { link, abs, waLink, faqSchema, BUSINESS_ID, type Faq } from '../lib/links';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((entry) => ({ params: { service: entry.id }, props: { entry, others: all.filter((s) => s.id !== entry.id) } }));
+}
+interface Props { entry: CollectionEntry<'services'>; others: CollectionEntry<'services'>[] }
+const { entry, others } = Astro.props;
+const d = entry.data;
+const copy = readCopy(entry.body);
+
+type Kind = 'signs' | 'jobs' | 'process' | 'why' | 'faq' | 'tips' | 'photo' | 'table' | 'other';
+const kindOf = (s: Section, rest: Block[]): Kind =>
+  /^(Warning )?Signs/i.test(s.h) ? 'signs'
+  : /Services We Offer/i.test(s.h) || rest.some((b) => b.t === 'h' && b.n === 4) ? 'jobs'
+  : /Process$/i.test(s.h) ? 'process'
+  : /^Why Choose/i.test(s.h) ? 'why'
+  : /^Frequently/i.test(s.h) ? 'faq'
+  : rest.length === 0 ? 'photo'
+  : rest.every((b) => b.t === 'ul') ? 'tips'
+  : rest.some((b) => b.t === 'table') ? 'table' : 'other';
+
+const book = copy.sections.find((s) => /^Book Your/i.test(s.h));
+let photos = 0, tables = 0;
+const sections = copy.sections.filter((s) => s !== book).map((s) => {
+  const cut = s.blocks.findIndex((b) => b.t !== 'p');
+  const intro = (cut < 0 ? s.blocks : s.blocks.slice(0, cut)).map((b) => (b.t === 'p' ? b.x : ''));
+  const rest = cut < 0 ? [] : s.blocks.slice(cut);
+  const kind = kindOf(s, rest);
+  const n = kind === 'photo' ? photos++ : kind === 'table' ? tables++ : 0;
+  const photo = kind === 'photo' ? [d.photo2, d.photo, 'work-2', 'facility'][n % 4] : undefined;
+  const tone = kind === 'jobs' || kind === 'tips' ? 'sec--ink' : kind === 'why' || kind === 'signs' ? 'sec--paper' : kind === 'process' ? 'sec--red' : kind === 'table' && n % 2 ? 'sec--paper' : '';
+  return { ...s, intro, rest, kind, n, photo, tone };
+});
+const jobGroups = (rest: Block[]) => {
+  const groups: { title: string; text: string; jobs: { title: string; text: string }[] }[] = [];
+  for (const i of groupItems(rest).items) {
+    if (i.level === 4 && groups.length) groups.at(-1)!.jobs.push({ title: i.title, text: textOf(i.body) });
+    else groups.push({ title: i.title, text: textOf(i.body), jobs: [] });
+  }
+  return groups;
+};
+const faqs: Faq[] = sections.filter((s) => s.kind === 'faq').flatMap((s) => groupItems(s.rest).items.map((i): Faq => [i.title, textOf(i.body)]));
+const wa = waLink(`Hello Mercedes Service Abu Dhabi, I would like to book Mercedes ${d.short.toLowerCase()}.`);
+const name = `Mercedes ${d.short}`;
+const url = abs(`${entry.id}/`);
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Service', name, serviceType: name, url, description: d.description, areaServed: 'Abu Dhabi', provider: { '@id': BUSINESS_ID } },
+  ...(faqs.length ? [faqSchema(faqs)] : []),
+];
+const tableOf = (rest: Block[]) => rest.find((b): b is Table => b.t === 'table');
+const listOf = (rest: Block[]) => rest.flatMap((b) => (b.t === 'ul' ? b.items : []));
+const isCar = d.scene === 'paint' || d.scene === 'body';
+const paints = [['Red', '#c4282c'], ['Polar White', '#eeefec'], ['Obsidian Black', '#111317'], ['Iridium Silver', '#a9adb3'], ['Selenite Grey', '#5d6269'], ['Cavansite Blue', '#16294a']];
+const carParts = [{ key: 'body', label: 'Panels' }, { key: 'paint', label: 'Clear coat' }, { key: 'suspension', label: 'Suspension' }, { key: 'ac', label: 'Front bumper' }];
+---
+<Base title={d.title} description={d.description} current="services" schema={schema} wa={wa}>
+  <section class="phero"><div class="wrap phero__grid">
+    <div class="phero__text">
+      <h1 set:html={copy.h1} />
+      <p class="lead" set:html={copy.lead} />
+      <div class="btns"><a class="btn" href="#estimate">Book now <Icon name="arrow" /></a><a class="btn btn--wa" href={wa} target="_blank" rel="noopener"><Icon name="wa" />WhatsApp</a></div>
+    </div>
+    <Scene name={d.scene} label={`3D illustration for Mercedes ${d.short}, drag to rotate`} class="phero__scene" color={d.scene === 'body' ? '0xa9adb3' : undefined} parts={isCar ? carParts : undefined} repair={isCar} explode={['gearbox', 'brake', 'ac'].includes(d.scene)}>
+      {d.scene === 'paint' && <div class="swatches" role="group" aria-label="Try a colour on the car">{paints.map(([n, c], i) => <button type="button" data-paint={c} aria-pressed={i === 0 ? 'true' : 'false'} style={`--c:${c}`} title={n}><span class="sr">{n}</span></button>)}</div>}
+    </Scene>
+  </div><HeroBand /></section>
+
+  {sections.map((s) => {
+    const signs = s.kind === 'signs' ? tableOf(s.rest) : undefined;
+    return (
+      <section class:list={['sec', `sec-k-${s.kind}`, s.tone]} id={s.id}><div class="wrap">
+        {s.kind === 'photo' ? (
+          <div class:list={['split', 'split--photo', { 'split--flip': s.n % 2 }]}>
+            <figure class="rv" data-rv={s.n % 2 ? 'right' : 'left'}><Pic name={s.photo!} alt="" width={1000} /></figure>
+            <div class="prose rv" data-rv={s.n % 2 ? 'left' : 'right'}><h2 set:html={s.h} />{s.intro.map((x) => <p set:html={x} />)}</div>
+          </div>
+        ) : (
+          <Fragment>
+            <Head title={s.h}>{s.intro.map((x) => <p set:html={x} />)}</Head>
+            {signs && (hasUrgency(signs) ? <Gauge systems={[{ id: entry.id, name, rows: signs.rows, rated: true }]} /> : <DataTable head={signs.head} rows={signs.rows} />)}
+            {s.kind === 'jobs' && jobGroups(s.rest).map((g) => (
+              <div class="jobs"><div class="jobs__head rv"><h3 set:html={g.title} /><p set:html={g.text} /></div><div class="jobs__list">{g.jobs.map((j) => <article class="rv" data-tilt><h4 set:html={j.title} /><p set:html={j.text} /></article>)}</div></div>
+            ))}
+            {s.kind === 'process' && <Steps items={groupItems(s.rest).items.map((i) => ({ title: i.title, text: textOf(i.body) }))} />}
+            {s.kind === 'why' && <div class="feats">{groupItems(s.rest).items.map((i) => <article class="rv" data-tilt><i><Icon name="shield" /></i><h3 set:html={i.title} /><p set:html={textOf(i.body)} /></article>)}</div>}
+            {s.kind === 'tips' && <TipCards items={listOf(s.rest)} />}
+            {s.kind === 'faq' && <FaqList items={faqs} />}
+            {(s.kind === 'table' || s.kind === 'other' || (s.kind === 'signs' && s.rest.length > 1)) && <Blocks blocks={s.rest.filter((b) => b !== signs)} />}
+          </Fragment>
+        )}
+      </div></section>
+    );
+  })}
+
+  <BookBand title={book?.h ?? 'Book your Mercedes in'} text={textOf(book?.blocks ?? [])} wa={wa} service={d.short} />
+  <section class="sec"><div class="wrap"><Reviews /></div></section>
+  <section class="sec sec--paper"><div class="wrap"><Head title="Other Mercedes services" />
+    <div class="related">{others.map((s) => <a href={link(`${s.id}/`)} class="rv" data-tilt><Pic name={`part-${s.data.part}`} width={200} /><b>{s.data.short}</b></a>)}</div></div></section>
+</Base>

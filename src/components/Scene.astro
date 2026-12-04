@@ -1,0 +1,20 @@
+---
+import Icon from './Icon.astro';
+interface Props { name: string; label: string; class?: string; color?: string; parts?: { key: string; label: string; href?: string }[]; repair?: boolean; explode?: boolean; intro?: boolean; start?: string; focusable?: boolean; look?: 'glass' }
+const { name, label, class: cls, color, parts, repair, explode, intro, start, focusable, look } = Astro.props;
+---
+<div class:list={['scene', cls]} data-scene={name} data-color={color} data-parts={parts ? JSON.stringify(parts) : undefined} data-intro={intro ? '' : undefined} data-start={start} data-focusable={focusable ? '' : undefined} data-look={look}>
+  <div class="scene__view"><canvas role="img" aria-label={label} tabindex="0"></canvas><div class="scene__labels"></div><p class="scene__hud" aria-live="polite"></p></div>
+  <div class="scene__bar">
+    {!look && (
+      <div class="modes" role="group" aria-label="View">
+        <button type="button" data-mode="solid" aria-pressed={start ? 'false' : 'true'}>Exterior</button>
+        <button type="button" data-mode="xray" aria-pressed={start === 'xray' ? 'true' : 'false'}>X-ray</button>
+        {repair && <button type="button" data-mode="repair" aria-pressed="false">Repair</button>}
+      </div>
+    )}
+    {explode && <label class="slider">Take apart<input type="range" min="0" max="100" value="0" data-open /></label>}
+    <span class="scene__hint"><Icon name="rotate" />Drag to rotate</span>
+    <slot />
+  </div>
+</div>

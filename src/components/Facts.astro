@@ -1,0 +1,11 @@
+---
+import Icon, { type IconName } from './Icon.astro';
+// From the client's fact sheet, worded as on alzaabiautocare.com
+const facts: [IconName, string, string, string][] = [
+  ['truck', 'Free', 'Pickup and drop-off', 'By driver only, with a service contract'],
+  ['drop', 'Free', 'Car wash', 'With service'],
+  ['doc', 'Service', 'Contracts', 'Quoted per car and mileage'],
+  ['percent', 'Up to 35% off', 'On repairs', 'Depends on the car and the offer'],
+];
+---
+<ul class="facts">{facts.map(([i, a, b, c]) => <li><i><Icon name={i} /></i><b><span>{a}</span> {b}</b><small>{c}</small></li>)}</ul>

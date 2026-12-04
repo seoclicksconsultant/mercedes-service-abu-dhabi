@@ -1,0 +1,9 @@
+---
+import Icon from './Icon.astro';
+import type { Faq } from '../lib/links';
+interface Props { items: Faq[] }
+const { items } = Astro.props;
+---
+<div class="faq">
+  {items.map(([q, a], i) => <details class="rv"><summary><i>{String(i + 1).padStart(2, '0')}</i><span set:html={q} /><Icon name="down" /></summary><div><p set:html={a} /></div></details>)}
+</div>

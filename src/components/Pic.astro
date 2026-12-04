@@ -1,0 +1,15 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+// All photos come from alzaabiautocare.com and sit in src/assets/img
+interface Props { name: string; alt?: string; width?: number; eager?: boolean; class?: string; sizes?: string }
+const { name, alt = '', width = 1200, eager = false, class: cls, sizes = '(max-width: 800px) 100vw, 50vw' } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/img/*.{webp,png,jpg}', { eager: true });
+const hit = Object.entries(files).find(([p]) => p.replace(/^.*\/|\.\w+$/g, '') === name);
+if (!hit) throw new Error(`Image not found: ${name}`);
+const src = hit[1].default;
+const w = Math.min(width, src.width);
+const widths = [...new Set([...[360, 640, 960, 1280].filter((x) => x < w), w])];
+---
+<Image src={src} alt={alt} width={w} widths={widths} sizes={w <= 400 ? `${w}px` : sizes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager && w > 400 ? 'high' : undefined} class={cls} />

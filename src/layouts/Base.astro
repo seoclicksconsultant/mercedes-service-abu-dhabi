@@ -1,0 +1,58 @@
+---
+import '../styles/site.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { BIZ, AREAS, PAYMENTS } from '../data/business';
+import { link, abs, BUSINESS_ID } from '../lib/links';
+
+interface Props { title: string; description: string; current?: string; schema?: object[]; wa?: string; book?: string }
+const { title, description, current, schema = [], wa, book = '#estimate' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+
+const business = {
+  '@context': 'https://schema.org', '@type': 'AutoRepair', '@id': BUSINESS_ID,
+  name: BIZ.name, alternateName: 'Mercedes Repair Abu Dhabi', url: abs(), telephone: BIZ.tel, email: BIZ.email,
+  description: 'Independent Mercedes repair, service, diagnostics, body and paint in Musaffah M-37, Abu Dhabi.',
+  image: abs('og.webp'), logo: abs('icon.svg'), hasMap: BIZ.map,
+  parentOrganization: { '@type': 'Organization', name: BIZ.operator, foundingDate: '2016-06', sameAs: BIZ.social.map((s) => s[1]) },
+  address: { '@type': 'PostalAddress', streetAddress: 'Plot No. 69, Musaffah M-37', addressLocality: 'Abu Dhabi', addressRegion: 'Abu Dhabi', addressCountry: 'AE' },
+  paymentAccepted: ['Cash', ...PAYMENTS].join(', '),
+  openingHoursSpecification: [
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '22:00' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Sunday', opens: '09:00', closes: '19:00' },
+  ],
+  areaServed: AREAS.map((name) => ({ '@type': 'Place', name })),
+};
+const json = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#0b0c0e" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={BIZ.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={abs('og.webp')} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href={link('icon.svg')} />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,200..900&display=swap" rel="stylesheet" />
+    {[business, ...schema].map((o) => <script is:inline type="application/ld+json" set:html={json(o)} />)}
+  </head>
+  <body>
+    <Header current={current} book={book} />
+    <main id="main"><slot /></main>
+    <Footer wa={wa} />
+    <script>import '../scripts/site';</script>
+  </body>
+</html>

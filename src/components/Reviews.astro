@@ -1,0 +1,15 @@
+---
+import Icon from './Icon.astro';
+import { BIZ, REVIEWS } from '../data/business';
+---
+<div class="reviews">
+  <div class="head head--c rv"><h2>Google reviews</h2><p class="reviews__score"><b>{BIZ.rating}</b><span class="stars" aria-hidden="true"><Icon name="star" /></span><span>from {BIZ.reviews} reviews of {BIZ.operator}, the workshop behind this service</span></p></div>
+  <div class="carousel" data-carousel aria-roledescription="carousel" aria-label="Google reviews">
+    <button type="button" class="carousel__btn" data-prev aria-label="Previous review"><Icon name="arrow" /></button>
+    <div class="carousel__track">
+      {REVIEWS.map(([text, who, role]) => <figure><blockquote>{text}</blockquote><figcaption><span class="avatar" aria-hidden="true">{who.charAt(0).toUpperCase()}</span><span><b>{who}</b>{role || 'Customer'}, Google review</span></figcaption></figure>)}
+    </div>
+    <button type="button" class="carousel__btn" data-next aria-label="Next review"><Icon name="arrow" /></button>
+  </div>
+  <p class="center"><a class="btn btn--ghost" href={BIZ.writeReview} target="_blank" rel="noopener">Write a review</a></p>
+</div>

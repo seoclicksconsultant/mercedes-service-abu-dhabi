@@ -1,0 +1,6 @@
+---
+import Icon, { type IconName } from './Icon.astro';
+import { ACCESS } from '../data/business';
+const icons: IconName[] = ['park', 'door', 'seat', 'access'];
+---
+<ul class="access">{ACCESS.map((x, i) => <li data-tilt><i><Icon name={icons[i]} /></i><span>{x}</span></li>)}</ul>

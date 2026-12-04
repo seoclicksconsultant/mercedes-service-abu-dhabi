@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import Icon, { type IconName } from './Icon.astro';
+import Logo from './Logo.astro';
+import Pic from './Pic.astro';
+import Trust from './Trust.astro';
+import { BIZ } from '../data/business';
+import { link, WA_BOOK } from '../lib/links';
+interface Props { wa?: string }
+const { wa = WA_BOOK } = Astro.props;
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="fband"><Pic name="hero" width={1056} sizes="100vw" class="fband__bg" /><div class="wrap">
+    <p>Ready when your Mercedes is</p>
+    <div class="fcontact">
+      <a href={`tel:${BIZ.tel}`}><i><Icon name="phone" /></i><span><small>Call us</small><b>{BIZ.phone}</b></span></a>
+      <a href={wa} target="_blank" rel="noopener"><i class="is-wa"><Icon name="wa" /></i><span><small>WhatsApp</small><b>Chat with us</b></span></a>
+      <a href={`mailto:${BIZ.email}`}><i><Icon name="mail" /></i><span><small>Email</small><b>{BIZ.email}</b></span></a>
+      <a href={BIZ.map} target="_blank" rel="noopener"><i><Icon name="pin" /></i><span><small>Find us</small><b>Musaffah M-37</b></span></a>
+    </div>
+  </div></div>
+  <div class="wrap footer__grid">
+    <div class="footer__about"><Logo /><p>Mercedes repair, service, body and paint in Musaffah M-37, with a 360-degree check and a written quote before any work starts.</p><Trust class="trust--foot" /><div class="footer__social">{BIZ.social.map(([n, u]) => <a href={u} target="_blank" rel="noopener" aria-label={n}><Icon name={n.toLowerCase() as IconName} /></a>)}</div></div>
+    <div class="footer__services"><h2>Mercedes services</h2><div>{services.map((s) => <a href={link(`${s.id}/`)}><Pic name={`part-${s.data.part}`} width={88} />{s.data.short}</a>)}</div></div>
+    <div class="footer__links"><h2>Company</h2><a href={link('about-us/')}>About us</a><a href={link('contact/')}>Contact</a><a href={link('#areas')}>Areas we serve</a><a href={link('#faq')}>FAQs</a><a href={BIZ.writeReview} target="_blank" rel="noopener">Write a review</a></div>
+    <div class="footer__hours"><h2>Opening hours</h2><dl><div><dt>Mon to Sat</dt><dd>9:00 AM – 10:00 PM</dd></div><div><dt>Sunday</dt><dd>9:00 AM – 7:00 PM</dd></div><div><dt>Support</dt><dd>24/7</dd></div></dl><a class="footer__addr" href={BIZ.map} target="_blank" rel="noopener"><Icon name="pin" />{BIZ.address}</a></div>
+  </div>
+  <div class="footer__end"><div class="wrap"><p>© {year} Mercedes Service Abu Dhabi. All rights reserved.</p><p class="footer__nav"><a href={link('terms-conditions/')}>Terms</a><a href={link('privacy-policy/')}>Privacy</a><a href={link('contact/')}>Contact</a></p><p class="footer__tm">Independent Mercedes specialists in Musaffah. Mercedes-Benz and the three-pointed star belong to Mercedes-Benz Group AG, and we have no link to the brand beyond repairing its cars.</p></div></div>
+</footer>
+<div class="bar" aria-label="Quick contact"><a href={`tel:${BIZ.tel}`}><Icon name="phone" />Call now</a><a class="bar__wa" href={wa} target="_blank" rel="noopener"><Icon name="wa" />WhatsApp</a></div>

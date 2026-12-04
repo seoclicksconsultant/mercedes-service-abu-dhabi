@@ -1,0 +1,19 @@
+---
+import Icon from './Icon.astro';
+import { AREA_MAP, WORKSHOP } from '../data/areas';
+const embed = (name: string) => `https://maps.google.com/maps?saddr=${encodeURIComponent(`${name}, Abu Dhabi, UAE`)}&daddr=${WORKSHOP.lat},${WORKSHOP.lon}&output=embed`;
+const first = AREA_MAP[0];
+---
+<div class="areas" data-areas>
+  <div class="areas__map rv" id="area-map">
+    <div class="areas__top"><p><small>Route to the workshop from</small><b data-area-name>{first.name}</b></p><p class="areas__stat"><b data-area-km>{first.km} km</b><small data-area-min>{first.min} min drive</small></p></div>
+    <iframe title="Driving route to the workshop" src={embed(first.name)} loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-area-frame></iframe>
+    <a class="btn" href={first.directions} target="_blank" rel="noopener" data-area-link><Icon name="pin" />See route in Google Maps</a>
+  </div>
+  <ul class="areas__list">
+    {AREA_MAP.map((a, i) => (
+      <li><button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-embed={embed(a.name)} data-link={a.directions} data-name={a.name} data-km={a.km} data-min={a.min}><span><b>{a.name}</b><small>{a.side} of the workshop</small></span><span class="areas__dist"><b>{a.km} km</b><small>{a.min} min</small></span><i><Icon name="arrow" /></i></button></li>
+    ))}
+  </ul>
+</div>
+<p class="areas__note">Driving distances are approximate, from OpenStreetMap. The map shows Google's live route.</p>

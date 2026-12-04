@@ -1,0 +1,49 @@
+---
+import Icon from './Icon.astro';
+import Pic from './Pic.astro';
+import { urgency } from '../lib/copy';
+interface System { id: string; name: string; rows: string[][]; rated: boolean; part?: string }
+interface Props { systems: System[] }
+const { systems } = Astro.props;
+const plain = (s = '') => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
+const ticks = Array.from({ length: 41 }, (_, i) => i);
+const words = ['', 'Book soon', 'Book now', 'Stop driving'];
+---
+<div class="cluster" data-gauge data-level="1">
+  {systems.length > 1 && (
+    <div class="cluster__bar">
+      <button type="button" data-scroll="-1" aria-label="Previous system"><Icon name="arrow" /></button>
+      <div class="cluster__tabs" role="tablist" aria-label="Choose a system">
+        {systems.map((s, i) => <button type="button" role="tab" id={`ft-${s.id}`} aria-controls={`fp-${s.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{s.part && <Pic name={`part-${s.part}`} width={112} />}<span>{s.name}</span></button>)}
+      </div>
+      <button type="button" data-scroll="1" aria-label="Next system"><Icon name="arrow" /></button>
+    </div>
+  )}
+  <div class="cluster__body">
+    <div class="cluster__list">
+      {systems.map((s, i) => (
+        <div id={`fp-${s.id}`} role={systems.length > 1 ? 'tabpanel' : undefined} aria-labelledby={systems.length > 1 ? `ft-${s.id}` : undefined} hidden={i > 0}>
+          <p class="cluster__ask">{s.rows.length} common signs. Tap the one you notice.</p>
+          {s.rows.map((r, k) => { const lvl = s.rated ? urgency(r[2] ?? '') : 1; return (
+            <div class="symrow" data-level={lvl}>
+              <button type="button" class="sym" aria-pressed="false" aria-expanded="false" data-cause={plain(r[1])} data-act={plain(r[2] ?? '')} data-level={lvl}><i>{k + 1}</i><span set:html={r[0]} /><Icon name="down" /></button>
+              <div class="sym__more"><p><small>Usual cause</small><span set:html={r[1]} /></p><p class="sym__act"><span class="meter" aria-hidden="true"><b></b><b></b><b></b></span><small>What to do</small><strong set:html={r[2] ?? ''} /></p></div>
+            </div>
+          ); })}
+        </div>
+      ))}
+    </div>
+    <div class="gauge">
+      <svg viewBox="0 0 400 250" aria-hidden="true">
+        <defs><linearGradient id="g-arc"><stop offset="0" stop-color="#8b9099" /><stop offset=".55" stop-color="#e1373b" /><stop offset="1" stop-color="#c4282c" /></linearGradient></defs>
+        <path d="M40 210a160 160 0 0 1 320 0" fill="none" stroke="#ececea" stroke-width="18" />
+        <path d="M40 210a160 160 0 0 1 320 0" fill="none" stroke="url(#g-arc)" stroke-width="5" />
+        {ticks.map((i) => <path d={`M200 ${i % 5 ? 72 : 66}v${i % 5 ? 10 : 20}`} stroke={i > 30 ? '#c4282c' : '#8b9099'} stroke-width={i % 5 ? 1.2 : 2.4} transform={`rotate(${-90 + i * 4.5} 200 210)`} />)}
+        <g class="gauge__needle"><path d="M195 214L200 76l5 138z" fill="#c4282c" /></g>
+        <circle cx="200" cy="210" r="20" fill="#fff" stroke="#0b0c0e" stroke-width="3" /><circle cx="200" cy="210" r="6" fill="#e1373b" />
+      </svg>
+      <div class="gauge__zones" aria-hidden="true">{words.slice(1).map((w) => <span>{w}</span>)}</div>
+      <div class="gauge__out" aria-live="polite"><p><small>Usual cause</small><span data-out="cause"></span></p><p><small>What to do</small><b data-out="act"></b></p></div>
+    </div>
+  </div>
+</div>

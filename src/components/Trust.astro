@@ -1,0 +1,12 @@
+---
+import Icon, { type IconName } from './Icon.astro';
+import { BIZ } from '../data/business';
+interface Props { class?: string }
+const items: [IconName, string, string][] = [
+  ['star', BIZ.rating, `${BIZ.reviews} Google reviews`],
+  ['shield', '10+ years', 'in Musaffah'],
+  ['users', '1,000+', 'happy customers'],
+  ['headset', '24/7', 'customer support'],
+];
+---
+<ul class:list={['trust', Astro.props.class]}>{items.map(([i, t, s]) => <li><i><Icon name={i} /></i><span><b>{t}</b>{s}</span></li>)}</ul>

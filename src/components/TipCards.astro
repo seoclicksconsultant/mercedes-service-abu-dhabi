@@ -1,0 +1,7 @@
+---
+import Icon from './Icon.astro';
+interface Props { items: string[] }
+// "<strong>Title:</strong> text" becomes a card
+const tips = Astro.props.items.map((x) => { const m = x.match(/^<strong>(.*?):?<\/strong>\s*(.*)$/); return m ? [m[1], m[2]] : ['', x]; });
+---
+<ul class="tips">{tips.map(([t, x]) => <li class="rv" data-tilt><i><Icon name="check" /></i>{t && <b set:html={t} />}<p set:html={x} /></li>)}</ul>

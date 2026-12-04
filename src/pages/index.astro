@@ -1,0 +1,164 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Icon, { type IconName } from '../components/Icon.astro';
+import Pic from '../components/Pic.astro';
+import Scene from '../components/Scene.astro';
+import HeroBand from '../components/HeroBand.astro';
+import Ticks from '../components/Ticks.astro';
+import Numbers from '../components/Numbers.astro';
+import Gauge from '../components/Gauge.astro';
+import DataTable from '../components/DataTable.astro';
+import Reviews from '../components/Reviews.astro';
+import Areas from '../components/Areas.astro';
+import Visit from '../components/Visit.astro';
+import FaqList from '../components/FaqList.astro';
+import BookBand from '../components/BookBand.astro';
+import Head from '../components/Head.astro';
+import { BIZ } from '../data/business';
+import { readCopy, signsTable, hasUrgency } from '../lib/copy';
+import { link, faqSchema, WA_BOOK, type Faq } from '../lib/links';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const systems = services.flatMap((s) => {
+  const t = signsTable(readCopy(s.body).sections);
+  return t ? [{ id: s.id, name: s.data.short, rows: t.rows.slice(0, 6), rated: hasUrgency(t), part: s.data.part }] : [];
+});
+// first jobs listed on each service page
+const jobsOf = (s: (typeof services)[number]) => readCopy(s.body).sections.flatMap((x) => x.blocks).flatMap((b) => (b.t === 'h' && b.n === 4 ? [b.x] : [])).slice(0, 3);
+
+const faqs: Faq[] = [
+  ['How much does a Mercedes service cost in Abu Dhabi?', 'It depends on the model, the engine and whether Service A or Service B is due. Service A costs less than Service B, and AMG or V8 models need more oil and larger parts. You get a written quote after the 360-degree check. Up to 35% off repairs is available, depending on the car and the offer.'],
+  ['How often should I service my Mercedes in UAE heat?', 'Follow your ASSYST PLUS reminder, which is usually about once a year or every 16,000 km for Service A. In Abu Dhabi we also recommend a battery, AC and tyre check before every summer, since heat wears these parts faster.'],
+  ['Will servicing outside the dealer void my Mercedes warranty?', 'Not by itself. UAE rules no longer require dealer-only servicing to keep a valid warranty. Keep detailed invoices that show the parts and oil specification used.'],
+  ['Do you collect the car?', 'Yes. Pickup and drop-off by a driver is free for customers with a service contract.'],
+  ['When is the workshop open?', 'Monday to Saturday 9:00 AM to 10:00 PM, and Sunday 9:00 AM to 7:00 PM. Customer support is available 24/7.'],
+  ['Can you service AMG models?', 'Yes. We service the Mercedes range from classics to current AMG models. The brake, engine and transmission pages list what is checked on AMG cars.'],
+  ['How can I pay?', 'Cash, debit card, credit card or NFC mobile payment. Visa, Mastercard, American Express, China UnionPay, Diners Club, Discover and JCB are accepted.'],
+];
+const families = [
+  ['Sedans', 'A-Class, C-Class, E-Class, S-Class', 'Timing chain wear, gearbox valve body faults, AIRMATIC leaks'],
+  ['Coupes and 4-doors', 'CLA, CLE, CLS', 'Electrical module faults, brake wear, AC issues'],
+  ['SUVs', 'GLA, GLB, GLC, GLE, GLS', 'Air suspension, transfer case, oil leaks'],
+  ['G-Class', 'G 500, G 63', 'Steering wear, axle and transfer case service, cooling'],
+  ['AMG', 'C 63, E 63, GT and AMG lines', 'Performance brakes, cooling, turbo and exhaust flap faults'],
+  ['Maybach', 'S-Class Maybach, GLS Maybach', 'Comfort electronics, suspension, climate systems'],
+  ['EQ electric', 'EQA, EQB, EQE, EQS', 'Thermal management, software faults, AC and 12V battery checks'],
+];
+const heat = [
+  ['Battery', 'Lasts 2 to 3 years in the UAE, against 4 to 5 in cooler countries', 'Load test, charging voltage, battery coding'],
+  ['Tyres', 'Of 22 tyre-burst accidents recorded in 2023, 13 happened in Abu Dhabi', 'Age, tread depth, pressure, sidewall cracks'],
+  ['AC system', 'Near-constant use from April to October', 'Pressure test, leak check, cabin filter'],
+  ['Hoses and seals', 'Rubber hardens and cracks, then coolant and oil leak', 'Coolant hoses, engine mounts, AIRMATIC lines'],
+  ['Paint and trim', 'UV fades the clear coat within a few summers outdoors', 'Clear coat condition'],
+];
+const schedule = [
+  ['Service A', 'About 16,000 km (10,000 miles) or 1 year', 'Oil and filter, fluid top-ups, tyre and brake checks, ASSYST reset', 'Add a battery test and AC performance check before summer'],
+  ['Service B', 'About 32,000 km (20,000 miles) or 2 years', 'Service A tasks plus cabin and air filters, brake fluid, full inspection', 'Replace cabin filters more often due to dust and sand'],
+  ['Additional items', 'Shown by ASSYST or mileage', 'Spark plugs, transmission fluid, coolant, brake fluid', 'Check coolant and hoses yearly in high heat'],
+];
+const packages: { name: string; photo: string; items: string[]; main?: boolean }[] = [
+  { name: 'Minor Service', photo: 'minor', items: ['360-degree check', 'Fully synthetic engine oil', 'Engine oil filter replaced', 'Air filter cleaning', 'Body wash and interior vacuum'] },
+  { name: 'Major Service', photo: 'contract', main: true, items: ['360-degree check and computer diagnosis report', 'Fully synthetic engine oil and filter', 'Spark plugs and air filter replaced', 'Brake fluid, coolant and A/C gas', 'Transmission oil, filter and pan gasket', 'Wheel alignment and balancing', 'Body wash and interior vacuum'] },
+  { name: 'Service Contract', photo: 'work-1', items: ['Quoted on the car and its mileage', 'Free pickup and drop-off by driver', 'Free car wash with service'] },
+];
+const why: [IconName, string, string][] = [
+  ['doc', 'Written quote first', 'Nothing starts until you have read the price and said yes.'],
+  ['shield', 'OEM parts', 'Fitted to factory specification.'],
+  ['drop', 'Free car wash', 'Included with service.'],
+  ['truck', 'Free pickup and drop-off', 'By driver, with a service contract.'],
+  ['headset', '24/7 support', 'Workshop open to 10 PM, and to 7 PM on Sunday.'],
+  ['percent', 'Up to 35% off repairs', 'Depends on the car and the offer.'],
+];
+const checklist = ['Diagnostics that read every module, not only engine codes', 'A clear parts policy: OEM parts, matched to your VIN', 'A written quote you approve before work starts', 'Invoices that list parts and oil specification', 'Warranty terms you can ask for before the repair', 'Mechanics who know the weak points of your engine and gearbox'];
+const colours = [['Red', '#c4282c'], ['Obsidian Black', '#16181c'], ['Iridium Silver', '#a9adb3'], ['Polar White', '#eeefec']];
+const part = (key: string, label: string, slug: string) => ({ key, label, href: link(`mercedes-${slug}/`) });
+const parts = [part('engine', 'Engine', 'engine-repair'), part('gearbox', 'Gearbox', 'transmission-repair'), part('brakes', 'Brakes', 'brake-repair'), part('ac', 'AC', 'ac-repair'), part('battery', 'Electrics', 'electrical-repair'), part('diagnostics', 'Diagnostics', 'diagnostics'), part('oil', 'Oil', 'oil-change'), part('body', 'Body', 'body-shop'), part('paint', 'Paint', 'painting')];
+const checks = [
+  ['engine', 'Engine', 'Leaks, mounts, timing noise and stored fault codes'],
+  ['gearbox', 'Gearbox', 'Fluid, shift quality, leaks and adaptation data'],
+  ['brakes', 'Brakes', 'Pads, discs, calipers and moisture in the fluid'],
+  ['ac', 'AC system', 'Pressure, leaks, fan and cabin filter'],
+  ['battery', 'Battery and electrics', 'Load test, charging voltage and wiring'],
+  ['suspension', 'Tyres and suspension', 'Tread, pressure, struts and AIRMATIC lines'],
+  ['oil', 'Oil and fluids', 'Level, condition and leaks under the car'],
+  ['paint', 'Body and paint', 'Panel gaps and clear coat condition'],
+];
+---
+<Base title="Mercedes Repair Abu Dhabi | Expert Mercedes Service Workshop" description="Mercedes repair in Abu Dhabi, Musaffah M-37. 360-degree check with a written quote, 23 mechanics, up to 35% off repairs. Book in 60 seconds." current="home" schema={[faqSchema(faqs)]}>
+
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+        <h1><span class="ln"><span>Mercedes</span></span><span class="ln"><span>Repair</span></span><span class="ln ln--red"><span>Abu Dhabi</span></span></h1>
+        <p class="lead">A full check of your Mercedes, a price in writing, and work that starts when you say yes. Engine to paint, at one workshop in Musaffah M-37.</p>
+        <div class="btns"><a class="btn" href="#estimate">Book in 60 seconds <Icon name="arrow" /></a><a class="btn btn--wa" href={WA_BOOK} target="_blank" rel="noopener"><Icon name="wa" />WhatsApp</a></div>
+      </div>
+      <Scene name="gt" label="3D Mercedes-AMG GT, drag to rotate" class="hero__scene" color="0xc4282c" parts={parts} repair intro>
+        <div class="swatches" role="group" aria-label="Change the car colour">{colours.map(([n, c], i) => <button type="button" data-paint={c} aria-pressed={i === 0 ? 'true' : 'false'} style={`--c:${c}`} title={n}><span class="sr">{n}</span></button>)}</div>
+      </Scene>
+    </div>
+    <HeroBand />
+  </section>
+
+  <section class="sec" id="services"><div class="wrap">
+    <Head title="Mercedes service Abu Dhabi drivers rely on" text="Nine jobs with their own page: what fails, how it is fixed and what to ask before you pay." />
+    <div class="svc">{services.map((s) => (
+      <a href={link(`${s.id}/`)} class="rv" data-tilt><span class="svc__pic"><Pic name={s.data.photo} width={800} sizes="(max-width: 700px) 100vw, 400px" /></span><Pic name={`part-${s.data.part}`} width={240} class="svc__part" /><span class="svc__body"><h3>Mercedes {s.data.short}</h3><p>{s.data.blurb}</p><ul>{jobsOf(s).map((j) => <li set:html={j} />)}</ul><b>View service <Icon name="arrow" /></b></span></a>
+    ))}</div>
+  </div></section>
+
+  <section class="sec sec--paper"><div class="wrap">
+    <div class="split">
+      <div class="collage rv" data-rv="left"><Pic name="work-2" alt="Two technicians working under the bonnet of a black Mercedes" /><Pic name="work-1" alt="Technician working on a white Mercedes G-Class engine" /></div>
+      <div class="prose rv" data-rv="right"><h2>Your Mercedes service workshop in Abu&nbsp;Dhabi</h2><p>An independent alternative to the dealer, open seven days a week and working on cars in Musaffah for 10+ years. Booking takes 60 seconds and customer support runs 24/7. A Mercedes that needs an engine mount and a bumper gets both done without moving.</p><p>OEM parts are fitted to factory specification, and the scope and price are agreed before anyone picks up a spanner.</p><a class="btn" href={link('about-us/')}>More about the workshop <Icon name="arrow" /></a></div>
+    </div>
+    <Numbers />
+  </div></section>
+
+  <section class="sec sec--ink checksec" id="check"><div class="wrap">
+    <Head title="The 360-degree check, part by part" text="Every point below is looked at before you get a price. Pick one and the car turns to it." />
+    <div class="check" data-checks>
+      <div class="check__stick"><Scene name="gt" label="See-through Mercedes-AMG GT showing each inspection point, drag to rotate" class="check__scene" color="0xc4282c" look="glass" focusable parts={checks.map(([key, label]) => ({ key, label }))} /></div>
+      <ol class="checks">{checks.map(([key, label, text], i) => <li data-focus={key} class:list={{ on: i === 0 }}><i>{String(i + 1).padStart(2, '0')}</i><b>{label}</b><small>{text}</small></li>)}</ol>
+    </div>
+  </div></section>
+
+  <section class="sec" id="signs"><div class="wrap">
+    <Head title="What is your Mercedes doing?" text="Pick a system, then a symptom. The needle shows how soon to act. These are the signs your Mercedes needs a service in Abu Dhabi." />
+    <Gauge systems={systems} />
+  </div></section>
+
+  <section class="sec sec--paper" id="packages"><div class="wrap">
+    <Head title="Minor service, major service or a contract" text="Every one is quoted per car, so send the model and mileage for a price." />
+    <div class="packs">{packages.map((p) => <article class:list={['rv', { 'is-main': p.main }]} data-tilt><Pic name={p.photo} width={800} sizes="(max-width: 900px) 100vw, 420px" /><div><h3>{p.name}</h3><Ticks items={p.items} /><a class:list={['btn', { 'btn--ghost': !p.main }]} href="#estimate">Ask the price</a></div></article>)}</div>
+  </div></section>
+
+  <section class="sec"><div class="wrap"><Head title="Why choose us for Mercedes repair in Abu Dhabi" /><div class="feats">{why.map(([i, t, x]) => <article class="rv" data-tilt><i><Icon name={i} /></i><h3>{t}</h3><p>{x}</p></article>)}</div></div></section>
+
+  <section class="sec sec--ink" id="models"><div class="wrap">
+    <Head title="Mercedes models our mechanics work on" text={`If your model is not listed, call ${BIZ.phone}.`} />
+    <div class="models">{families.map(([f, m, x]) => <article class="rv" data-tilt><h3>{f}</h3><p>{m}</p><small>{x}</small></article>)}<a class="models__cta rv" href="#estimate"><b>Not sure which fits?</b><span>Send the model and year <Icon name="arrow" /></span></a></div>
+  </div></section>
+
+  <section class="sec" id="maintenance"><div class="wrap">
+    <Head title="Mercedes maintenance Abu Dhabi schedule: Service A, Service B and ASSYST PLUS" text='Your Mercedes tells you when it needs service. Its <a href="https://www.kbb.com/mercedes-benz/maintenance-schedules" target="_blank" rel="noopener">ASSYST PLUS display</a> tracks driving habits, time, mileage and conditions, then alternates between two main services.' />
+    <DataTable head={['Service', 'Typical interval', 'Key tasks', 'Our advice for Abu Dhabi']} rows={schedule} />
+  </div></section>
+
+  <section class="sec sec--paper"><div class="wrap">
+    <Head title="Why Abu Dhabi heat calls for a Mercedes specialist" text='Factory service intervals assume moderate climates. Summers here pass 45°C. UAE heat speeds up the chemical reactions inside a battery, and <a href="https://gulfnews.com/uae/selling-your-car-in-uae-how-summer-heat-damage-can-slash-resale-value-and-what-owners-can-do-1.500625441" target="_blank" rel="noopener">Gulf News reports</a> most batteries here last only a couple of years.' />
+    <DataTable head={['Component', 'In the UAE', 'What we check']} rows={heat} />
+  </div></section>
+
+  <section class="sec"><div class="wrap"><div class="duo">
+    <div class="duo__a rv" data-rv="left"><h2>Your warranty stays protected outside the dealer</h2><p>Servicing outside the dealer does not automatically void your warranty. Under <a href="https://uaelegislation.gov.ae/en/legislations/1455/download" target="_blank" rel="noopener">UAE consumer law</a>, updated with new regulations in October 2023, contract terms that harm consumers are void. A dealer cannot cancel your warranty just because a qualified workshop serviced your car with suitable parts.</p><p>Keep every invoice. It should list the parts, the part numbers and the oil specification.</p></div>
+    <div class="duo__b rv" data-rv="right"><h2>What the best Mercedes workshop in Abu&nbsp;Dhabi should offer</h2><Ticks items={checklist} /></div>
+  </div></div></section>
+
+  <section class="sec sec--paper" id="reviews"><div class="wrap"><Reviews /></div></section>
+  <section class="sec sec--ink" id="areas"><div class="wrap"><Head title="Areas we serve across Abu Dhabi" text="Every distance below is measured to our door in Musaffah M-37. Free pickup and drop-off by driver comes with a service contract." /><Areas /></div></section>
+  <section class="sec" id="faq"><div class="wrap"><Head title="Frequently asked questions" /><FaqList items={faqs} /></div></section>
+  <BookBand title="Book your Mercedes service in Abu Dhabi today" text="Send the model and the symptom. You get a 360-degree check and a written quote before any work starts." />
+  <section class="sec" id="visit"><div class="wrap"><Visit /></div></section>
+</Base>

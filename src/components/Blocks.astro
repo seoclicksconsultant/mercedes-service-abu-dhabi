@@ -1,0 +1,15 @@
+---
+import DataTable from './DataTable.astro';
+import Ticks from './Ticks.astro';
+import { groupItems, type Block } from '../lib/copy';
+interface Props { blocks: Block[] }
+const { intro, items } = groupItems(Astro.props.blocks);
+---
+{intro.map((b) => b.t === 'p' ? <p set:html={b.x} /> : b.t === 'ul' ? <Ticks items={b.items} /> : b.t === 'table' ? <DataTable head={b.head} rows={b.rows} /> : null)}
+{items.length > 0 && (
+  <div class="cards">
+    {items.map((i) => (
+      <article class="card"><h3 set:html={i.title} />{i.body.map((b) => b.t === 'p' ? <p set:html={b.x} /> : b.t === 'ul' ? <Ticks items={b.items} /> : b.t === 'table' ? <DataTable head={b.head} rows={b.rows} /> : null)}</article>
+    ))}
+  </div>
+)}

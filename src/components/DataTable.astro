@@ -1,0 +1,18 @@
+---
+import { urgency } from '../lib/copy';
+interface Props { head: string[]; rows: string[][]; pills?: boolean }
+const { head, rows, pills = false } = Astro.props;
+---
+<div class="table rv" tabindex="0" role="region" aria-label="Table, scroll sideways on small screens">
+  <table>
+    <thead><tr>{head.map((h) => <th scope="col" set:html={h} />)}</tr></thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr>
+          <th scope="row" set:html={r[0]} />
+          {r.slice(1).map((c, i) => <td>{pills && i === 1 ? <span class={`pill pill--${urgency(c)}`} set:html={c} /> : <Fragment set:html={c} />}</td>)}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

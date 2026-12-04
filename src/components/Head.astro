@@ -1,0 +1,6 @@
+---
+interface Props { title: string; text?: string; left?: boolean }
+const { title, text, left } = Astro.props;
+const nb = (s: string) => s.replace(/Abu Dhabi/g, 'Abu&nbsp;Dhabi');
+---
+<div class:list={['head', { 'head--c': !left }, 'rv']}><h2 set:html={nb(title)} />{text && <p set:html={text} />}<slot /></div>

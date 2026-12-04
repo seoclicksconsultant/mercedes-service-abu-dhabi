@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+import Icon, { type IconName } from './Icon.astro';
+import Logo from './Logo.astro';
+import Pic from './Pic.astro';
+import { BIZ } from '../data/business';
+import { link, WA_BOOK } from '../lib/links';
+interface Props { current?: string; book: string }
+const { current, book } = Astro.props;
+const cur = (k: string) => (current === k ? 'page' : undefined);
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+---
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+  <div class="topbar"><div class="wrap">
+    <a href={BIZ.map} target="_blank" rel="noopener"><Icon name="pin" />{BIZ.address}</a>
+    <span><Icon name="clock" />Mon–Sat 9 AM–10 PM, Sun 9 AM–7 PM</span>
+    <a class="topbar__mail" href={`mailto:${BIZ.email}`}><Icon name="mail" />{BIZ.email}</a>
+    <span class="topbar__social">{BIZ.social.map(([n, u]) => <a href={u} target="_blank" rel="noopener" aria-label={n}><Icon name={n.toLowerCase() as IconName} /></a>)}</span>
+  </div></div>
+  <div class="header__main">
+    <a class="logo" href={link()} aria-label={`${BIZ.name}, home`}><Logo /></a>
+    <nav class="nav" aria-label="Main">
+      <a href={link()} aria-current={cur('home')}>Home</a>
+      <button type="button" class="nav__dd" aria-expanded="false" aria-controls="mega" aria-current={cur('services')}>Services <Icon name="down" /></button>
+      <a href={link('#models')}>Models</a>
+      <a href={link('#areas')}>Areas</a>
+      <a href={link('about-us/')} aria-current={cur('about')}>About</a>
+      <a href={link('contact/')} aria-current={cur('contact')}>Contact</a>
+    </nav>
+    <a class="header__tel" href={`tel:${BIZ.tel}`}><i><Icon name="phone" /></i><span><small>Call the workshop</small><b>{BIZ.phone}</b></span></a>
+    <a class="header__book" href={book}><span>Book now</span><Icon name="arrow" /></a>
+    <button class="menu-btn" type="button" popovertarget="drawer" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mega" id="mega"><div class="wrap mega__grid">
+    <div class="mega__list">
+      {services.map((s, i) => <a href={link(`${s.id}/`)} data-i={i}><span class="mega__pic"><Pic name={`part-${s.data.part}`} width={144} /></span><span><b>{s.data.short}</b><small>{s.data.blurb}</small></span><Icon name="arrow" /></a>)}
+    </div>
+    <div class="mega__show">
+      {services.map((s, i) => <figure class:list={{ on: i === 0 }}><Pic name={s.data.photo} width={640} sizes="360px" /><figcaption><b>Mercedes {s.data.short}</b></figcaption></figure>)}
+      <p><b>Up to 35% off repairs</b><span>Depends on the car and the offer</span></p>
+    </div>
+  </div></div>
+</header>
+<div id="drawer" class="drawer" popover>
+  <div class="drawer__top"><Logo /><button class="drawer__x" type="button" popovertarget="drawer" popovertargetaction="hide" aria-label="Close menu"><Icon name="close" /></button></div>
+  <nav aria-label="Mobile" class="drawer__nav">
+    <a href={link()}>Home <Icon name="arrow" /></a>
+    <details class="drawer__dd"><summary>Services <Icon name="down" /></summary><div class="drawer__tiles">{services.map((s) => <a href={link(`${s.id}/`)}><Pic name={`part-${s.data.part}`} width={144} /><b>{s.data.short}</b></a>)}</div></details>
+    <a href={link('#models')}>Models <Icon name="arrow" /></a><a href={link('#areas')}>Areas <Icon name="arrow" /></a><a href={link('about-us/')}>About <Icon name="arrow" /></a><a href={link('contact/')}>Contact <Icon name="arrow" /></a>
+  </nav>
+  <div class="btns"><a class="btn" href={book}>Book now</a><a class="btn btn--wa" href={WA_BOOK} target="_blank" rel="noopener"><Icon name="wa" />WhatsApp</a></div>
+  <p class="drawer__info"><Icon name="pin" />{BIZ.address}</p><p class="drawer__info"><Icon name="clock" />Mon–Sat 9 AM–10 PM, Sun 9 AM–7 PM</p>
+</div>

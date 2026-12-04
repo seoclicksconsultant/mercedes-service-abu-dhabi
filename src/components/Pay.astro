@@ -1,0 +1,7 @@
+---
+import Icon from './Icon.astro';
+const cards = [['Visa', 'a'], ['Mastercard', 'b'], ['American Express', 'c'], ['China UnionPay', 'd'], ['Diners Club', 'e'], ['Discover', 'f'], ['JCB', 'g']];
+const kinds = ['Debit cards', 'Credit cards', 'NFC mobile payments', 'Cash'];
+---
+<ul class="paycards">{cards.map(([n, k]) => <li class={`paycard paycard--${k}`}><span class="paycard__chip" aria-hidden="true"></span><b>{n}</b></li>)}</ul>
+<ul class="paykinds">{kinds.map((k) => <li><Icon name="check" />{k}</li>)}</ul>

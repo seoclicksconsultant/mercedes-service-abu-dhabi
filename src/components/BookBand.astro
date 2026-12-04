@@ -1,0 +1,22 @@
+---
+import Icon from './Icon.astro';
+import Pic from './Pic.astro';
+import Ticks from './Ticks.astro';
+import EstimateForm from './EstimateForm.astro';
+import { BIZ } from '../data/business';
+import { WA_BOOK } from '../lib/links';
+interface Props { title: string; text: string; wa?: string; service?: string }
+const { title, text, wa = WA_BOOK, service } = Astro.props;
+---
+<section class="book">
+  <Pic name="work-3" width={1200} sizes="100vw" class="book__bg" />
+  <div class="wrap book__grid">
+    <div class="rv" data-rv="left">
+      <h2 set:html={title} />
+      <p set:html={text} />
+      <Ticks items={['360-degree check with a written quote', 'Up to 35% off repairs, depending on the car and the offer', 'Free car wash with service']} />
+      <div class="btns"><a class="btn btn--wa" href={wa} target="_blank" rel="noopener"><Icon name="wa" />WhatsApp</a><a class="btn btn--line" href={`tel:${BIZ.tel}`}><Icon name="phone" />{BIZ.phone}</a></div>
+    </div>
+    <div class="rv" data-rv="right"><EstimateForm service={service} /></div>
+  </div>
+</section>

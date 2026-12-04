@@ -1,0 +1,11 @@
+---
+import Trust from './Trust.astro';
+interface Props { crumb?: string; title: string; lead: string; trust?: boolean }
+const { title, lead, trust } = Astro.props;
+---
+<section class="phero phero--plain"><div class="wrap">
+  <h1 set:html={title} />
+  <p class="lead" set:html={lead} />
+  {trust && <Trust class="trust--m" />}
+  <slot />
+</div></section>
