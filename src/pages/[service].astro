@@ -74,14 +74,14 @@ const isCar = d.scene === 'paint' || d.scene === 'body';
 const paints = [['Red', '#c4282c'], ['Polar White', '#eeefec'], ['Obsidian Black', '#111317'], ['Iridium Silver', '#a9adb3'], ['Selenite Grey', '#5d6269'], ['Cavansite Blue', '#16294a']];
 const carParts = [{ key: 'body', label: 'Panels' }, { key: 'paint', label: 'Clear coat' }, { key: 'suspension', label: 'Suspension' }, { key: 'ac', label: 'Front bumper' }];
 ---
-<Base title={d.title} description={d.description} current="services" schema={schema} wa={wa}>
+<Base title={d.title} description={d.description} current="services" schema={schema} wa={wa} preload={isCar ? ['models/amg-gt.glb'] : []}>
   <section class="phero"><div class="wrap phero__grid">
     <div class="phero__text">
       <h1 class:list={[{ "is-long": h1.replace(/&nbsp;/g, " ").length > 32 }]} set:html={h1} />
       <p class="lead" set:html={copy.lead} />
       <div class="btns"><a class="btn" href={`tel:${BIZ.tel}`}><Icon name="phone" />Call now</a><a class="btn btn--wa" href={wa} target="_blank" rel="noopener"><Icon name="wa" />WhatsApp</a></div>
     </div>
-    <Scene name={d.scene} label={`3D illustration for Mercedes ${d.short}, drag to rotate`} class="phero__scene" color={d.scene === 'body' ? '0xa9adb3' : undefined} parts={isCar ? carParts : undefined} repair={isCar} explode={['gearbox', 'brake', 'ac'].includes(d.scene)}>
+    <Scene name={d.scene} label={`3D illustration for Mercedes ${d.short}, drag to rotate`} class="phero__scene" poster={`poster-${entry.id}`} color={d.scene === 'body' ? '0xa9adb3' : undefined} parts={isCar ? carParts : undefined} repair={isCar} explode={['gearbox', 'brake', 'ac'].includes(d.scene)}>
       {d.scene === 'paint' && <div class="swatches" role="group" aria-label="Try a colour on the car">{paints.map(([n, c], i) => <button type="button" data-paint={c} aria-pressed={i === 0 ? 'true' : 'false'} style={`--c:${c}`} title={n}><span class="sr">{n}</span></button>)}</div>}
     </Scene>
   </div><HeroBand /></section>

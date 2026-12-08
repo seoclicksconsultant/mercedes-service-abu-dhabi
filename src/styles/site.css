@@ -559,3 +559,21 @@ p + p { margin-top: .85em; } p { text-wrap: pretty; } a { color: inherit; } ul, 
 @media (max-width: 1200px) { .tips li { flex-basis: calc((100% - 28px) / 3); } }
 @media (max-width: 860px) { .tips li { flex-basis: calc((100% - 14px) / 2); } }
 @media (max-width: 600px) { .tips li { flex-basis: 100%; } }
+
+/* ===== Round 14: first view shows a still of each 3D scene until WebGL is ready ===== */
+.scene__view { position: relative; }
+.scene__poster { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; transition: opacity .6s ease, visibility 0s .6s; }
+.scene.is-live .scene__poster { opacity: 0; visibility: hidden; }
+.scene__view canvas { z-index: 1; }
+.scene__poster img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.areas__map .btn--wa b { font-weight: 800; }
+/* The 3D camera fits the model to the canvas width, so the still scales by width too (centred, extra height cropped) */
+.scene__poster { overflow: hidden; }
+.scene__poster img { position: absolute; left: 0; top: 50%; width: 100%; height: auto; max-width: none; object-fit: fill; transform: translateY(-50%); }
+.scene__poster img { left: 50%; transform: translate(-50%, -50%); }
+
+/* Round 15: image logo */
+img.brand { display: block; width: auto; height: 58px; max-width: none; filter: drop-shadow(0 2px 6px rgb(0 0 0 / .35)); }
+img.brand--footer { height: 72px; }
+.drawer__top img.brand { height: 46px; }
+@media (max-width: 600px) { .header__main img.brand { height: 44px; } img.brand--footer { height: 62px; } }

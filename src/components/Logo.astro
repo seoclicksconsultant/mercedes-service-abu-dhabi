@@ -1,9 +1,8 @@
 ---
-interface Props { dark?: boolean }
-const { dark = false } = Astro.props;
-// Own mark: an M cut into a hex nut. It deliberately avoids the carmaker's star.
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo.png';
+import { BIZ } from '../data/business';
+interface Props { size?: 'header' | 'footer' }
+const { size = 'header' } = Astro.props;
 ---
-<span class:list={['brand', { 'brand--dark': dark }]}>
-  <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 2l26 15v30L32 62 6 47V17z" fill="#c4282c" /><path d="M32 7.500l21.200 12.300v24.400L32 56.500 10.800 44.200V19.800z" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.500" /><path d="M18 45V19h5.800L32 31l8.200-12H46v26h-5.600V28.500L32 40.400l-8.400-11.900V45z" fill="#fff" /></svg>
-  <span class="brand__text"><b>Mercedes Service</b><i>Abu Dhabi</i></span>
-</span>
+<Image class:list={['brand', `brand--${size}`]} src={logo} alt={BIZ.name} height={size === 'footer' ? 72 : 58} densities={[1, 2]} format="webp" quality={88} loading={size === 'footer' ? 'lazy' : 'eager'} />

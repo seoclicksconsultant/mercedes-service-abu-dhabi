@@ -70,6 +70,7 @@ export async function mount(el: HTMLElement) {
   if (!model.organs) { pivot.position.copy(shut.getCenter(new THREE.Vector3())).negate(); shut = measure(0); }
   const radius = (b: THREE.Box3) => Math.hypot(Math.max(-b.min.x, b.max.x), Math.max(-b.min.z, b.max.z)), tall = (b: THREE.Box3) => Math.max(-b.min.y, b.max.y);
   const R0 = radius(shut), Y0 = tall(shut), open = el.querySelector('[data-open]') ? measure(1) : shut, R1 = Math.max(R0, radius(open)), Y1 = Math.max(Y0, tall(open));
+  el.dataset.fit = [R0, Y0, model.tilt, model.organs ? 1.02 : 0.98, cam.fov].map((x) => +x.toFixed(4)).join(',');
   model.update?.(0.5, 0);
   const size = () => { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
   new ResizeObserver(size).observe(box); size();

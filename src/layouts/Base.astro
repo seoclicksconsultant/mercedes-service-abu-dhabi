@@ -5,8 +5,8 @@ import Footer from '../components/Footer.astro';
 import { BIZ, AREAS, PAYMENTS } from '../data/business';
 import { link, abs, BUSINESS_ID } from '../lib/links';
 
-interface Props { title: string; description: string; current?: string; schema?: object[]; wa?: string; book?: string }
-const { title, description, current, schema = [], wa, book = '#estimate' } = Astro.props;
+interface Props { title: string; description: string; current?: string; schema?: object[]; wa?: string; book?: string; preload?: string[] }
+const { title, description, current, schema = [], wa, book = '#estimate', preload = [] } = Astro.props;
 // Self-referencing canonical for every URL: its own clean path, never a query string or hash.
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 // Robots for the whole site. While it is in review it stays out of search; switch to 'index, follow' at launch.
@@ -16,7 +16,7 @@ const business = {
   '@context': 'https://schema.org', '@type': 'AutoRepair', '@id': BUSINESS_ID,
   name: BIZ.name, alternateName: 'Mercedes Repair Abu Dhabi', url: abs(), telephone: BIZ.tel, email: BIZ.email,
   description: 'Independent Mercedes repair, service, diagnostics, body and paint in Musaffah M-37, Abu Dhabi.',
-  image: abs('og.webp'), logo: abs('icon.svg'), hasMap: BIZ.map,
+  image: abs('og.webp'), logo: abs('icon-512.png'), hasMap: BIZ.map,
   parentOrganization: { '@type': 'Organization', name: BIZ.operator, foundingDate: '2016-06', sameAs: BIZ.social.map((s) => s[1]) },
   address: { '@type': 'PostalAddress', streetAddress: 'Plot No. 69, Musaffah M-37', addressLocality: 'Abu Dhabi', addressRegion: 'Abu Dhabi', addressCountry: 'AE' },
   paymentAccepted: ['Cash', ...PAYMENTS].join(', '),
@@ -49,8 +49,11 @@ const json = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={abs('og.webp')} />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/svg+xml" href={link('icon.svg')} />
+    {preload.map((p) => <link rel="preload" href={link(p)} as="fetch" crossorigin="anonymous" />)}
+    <link rel="icon" type="image/png" sizes="32x32" href={link('favicon-32.png')} /><link rel="icon" type="image/png" sizes="48x48" href={link('favicon-48.png')} /><link rel="icon" type="image/png" sizes="192x192" href={link('icon-192.png')} /><link rel="apple-touch-icon" href={link('apple-touch-icon.png')} />
     <script is:inline>document.documentElement.classList.add('js')</script>
+    <!-- Sizes the 3D poster with the same camera-fit formula as stage.ts, so the model does not jump when WebGL takes over -->
+    <script is:inline>function fitPoster(p){var f=function(){var a=JSON.parse((matchMedia('(max-width: 860px)').matches&&p.dataset.m)||p.dataset.d||'0');var W=p.clientWidth,H=p.clientHeight;if(!a||!W||!H)return;var h=Math.tan(a[6]*Math.PI/360),px=function(w,t){return t/(Math.max(a[2]/Math.sin(Math.atan(h*w/t)),(a[3]+a[2]*a[4])/h+a[2]*.5)*a[5])};p.querySelector('img').style.width=a[0]*px(W,H)/px(a[0],a[1])+'px'};f();addEventListener('resize',f);if(window.ResizeObserver)new ResizeObserver(f).observe(p)}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,200..900&display=swap" rel="stylesheet" />

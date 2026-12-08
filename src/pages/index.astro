@@ -86,7 +86,7 @@ const checks = [
   ['paint', 'Body and paint', 'Panel gaps and clear coat condition'],
 ];
 ---
-<Base title="Mercedes Service & Repair Abu Dhabi | Musaffah Workshop" description="Mercedes service and repair in Abu Dhabi at our Musaffah M-37 workshop: 360-degree check, written quote, 23 mechanics and up to 35% off repairs." current="home" schema={[faqSchema(faqs)]}>
+<Base title="Mercedes Service & Repair Abu Dhabi | Musaffah Workshop" description="Mercedes service and repair in Abu Dhabi at our Musaffah M-37 workshop: 360-degree check, written quote, 23 mechanics and up to 35% off repairs." current="home" schema={[faqSchema(faqs)]} preload={['models/amg-gt.glb']}>
 
   <section class="hero">
     <div class="wrap hero__grid">
@@ -95,7 +95,7 @@ const checks = [
         <p class="lead">A full check of your Mercedes, a price in writing, and work that starts when you say yes. Engine to paint, at one workshop in Musaffah M-37.</p>
         <div class="btns"><a class="btn" href={`tel:${BIZ.tel}`}><Icon name="phone" />Call now</a><a class="btn btn--wa" href={WA_BOOK} target="_blank" rel="noopener"><Icon name="wa" />WhatsApp</a></div>
       </div>
-      <Scene name="gt" label="3D Mercedes-AMG GT, drag to rotate" class="hero__scene" color="0xc4282c" parts={parts} repair intro>
+      <Scene name="gt" label="3D Mercedes-AMG GT, drag to rotate" class="hero__scene" poster="poster-home" color="0xc4282c" parts={parts} repair intro>
         <div class="swatches" role="group" aria-label="Change the car colour">{colours.map(([n, c], i) => <button type="button" data-paint={c} aria-pressed={i === 0 ? 'true' : 'false'} style={`--c:${c}`} title={n}><span class="sr">{n}</span></button>)}</div>
       </Scene>
     </div>

@@ -74,3 +74,9 @@ Pages are `noindex, nofollow` (set in `src/layouts/Base.astro`). `.github/workfl
   Header always set X-Robots-Tag "noindex, follow" env=SEARCHURL
   ```
 - **Launch:** change `robots` in `Base.astro` (and `src/pages/contact.astro`) from `noindex, nofollow` to `index, follow`.
+
+## 3D posters
+
+Each hero 3D scene shows a still image (`src/assets/img/poster-*.webp`, plus `-m` for phones) until WebGL draws its first frame,
+so the first view is never empty. If a model, its colour or its camera changes, re-capture the posters on a transparent background
+at 1440×900 (scale 1.5) and 402×844 (scale 2), from the scene's first still pose.

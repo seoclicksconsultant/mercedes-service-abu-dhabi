@@ -24,7 +24,7 @@ const trust: [IconName, string, string][] = [['star', BIZ.rating, `${BIZ.reviews
     <ul class="sf__trust">{trust.map(([i, t, s]) => <li><i><Icon name={i} /></i><b>{t}</b><span>{s}</span></li>)}</ul>
     <div class="sf__main">
       <div class="sf__brand">
-        <Logo />
+        <Logo size="footer" />
         <p>An independent workshop for Mercedes cars since June 2016, with a 360-degree check and a written quote before any work starts.</p>
         <div class="sf__social">{BIZ.social.map(([n, u]) => <a href={u} target="_blank" rel="noopener" aria-label={n}><Icon name={n.toLowerCase() as IconName} /></a>)}</div>
       </div>
@@ -32,7 +32,7 @@ const trust: [IconName, string, string][] = [['star', BIZ.rating, `${BIZ.reviews
       <nav class="sf__col" aria-label="Company"><h2>Company</h2><ul><li><a href={link('about-us/')}>About us</a></li><li><a href={link('contact-us/')}>Contact us</a></li><li><a href={link('#areas')}>Areas we serve</a></li><li><a href={link('#faq')}>FAQs</a></li><li><a href={BIZ.writeReview} target="_blank" rel="noopener">Write a review</a></li></ul></nav>
       <div class="sf__col sf__visit"><h2>Visit</h2>
         <dl><div><dt>Mon–Sat</dt><dd>9 AM – 10 PM</dd></div><div><dt>Sunday</dt><dd>9 AM – 7 PM</dd></div><div><dt>Support</dt><dd>24/7</dd></div></dl>
-        <a href={BIZ.map} target="_blank" rel="noopener"><Icon name="pin" />{BIZ.address}</a>
+        <a href={BIZ.map} target="_blank" rel="noopener"><Icon name="pin" />{BIZ.address.replace("Abu Dhabi", "Abu Dhabi")}</a>
         <a href={`mailto:${BIZ.email}`}><Icon name="mail" />{BIZ.email}</a>
       </div>
     </div>

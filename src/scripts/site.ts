@@ -78,11 +78,11 @@ for (const c of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
 
 // Areas: pick one and the map shows Google's route from there to the workshop
 for (const a of document.querySelectorAll<HTMLElement>('[data-areas]')) {
-  const frame = a.querySelector<HTMLIFrameElement>('[data-area-frame]')!, link = a.querySelector<HTMLAnchorElement>('[data-area-link]')!, map = a.querySelector<HTMLElement>('.areas__map')!;
+  const frame = a.querySelector<HTMLIFrameElement>('[data-area-frame]')!, wa = a.querySelector<HTMLAnchorElement>('[data-area-wa]')!, map = a.querySelector<HTMLElement>('.areas__map')!;
   const out = (k: string) => a.querySelector<HTMLElement>(`[data-area-${k}]`)!;
   a.querySelectorAll<HTMLButtonElement>('.areas__list button').forEach((b, _, all) => b.addEventListener('click', () => {
     all.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    frame.src = b.dataset.embed!; link.href = b.dataset.link!;
+    frame.src = b.dataset.embed!; wa.href = b.dataset.wa!; out('wa-name').textContent = b.dataset.name!;
     out('name').textContent = b.dataset.name!; out('km').textContent = `${b.dataset.km} km`; out('min').textContent = `${b.dataset.min} min drive`;
     if (map.getBoundingClientRect().top < 60 || map.getBoundingClientRect().bottom > innerHeight) map.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }));

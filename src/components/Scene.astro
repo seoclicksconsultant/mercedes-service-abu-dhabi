@@ -1,10 +1,21 @@
 ---
 import Icon from './Icon.astro';
-interface Props { name: string; label: string; class?: string; color?: string; parts?: { key: string; label: string; href?: string }[]; repair?: boolean; explode?: boolean; intro?: boolean; start?: string; focusable?: boolean; look?: 'glass' }
-const { name, label, class: cls, color, parts, repair, explode, intro, start, focusable, look } = Astro.props;
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import fits from '../data/posters.json';
+interface Props { name: string; label: string; class?: string; color?: string; parts?: { key: string; label: string; href?: string }[]; repair?: boolean; explode?: boolean; intro?: boolean; start?: string; focusable?: boolean; look?: 'glass'; poster?: string }
+const { name, label, class: cls, color, parts, repair, explode, intro, start, focusable, look, poster } = Astro.props;
+// A still of the scene's first pose (desktop and phone framing), shown until WebGL has drawn its first frame
+const stills = import.meta.glob<{ default: ImageMetadata }>('../assets/img/poster-*.webp', { eager: true });
+const still = (n: string) => stills[`../assets/img/${n}.webp`]?.default;
+const desk = poster && still(poster), phone = poster && still(`${poster}-m`);
+const deskImg = desk && (await getImage({ src: desk, width: Math.min(1260, desk.width), format: 'webp' }));
+const phoneImg = phone && (await getImage({ src: phone, width: Math.min(740, phone.width), format: 'webp' }));
+// canvas size and camera-fit numbers at capture time, so the still is sized exactly like the 3D view (see Base.astro)
+const fit = (k?: string) => (k && (fits as Record<string, number[]>)[k] ? JSON.stringify((fits as Record<string, number[]>)[k]) : undefined);
 ---
 <div class:list={['scene', cls]} data-scene={name} data-color={color} data-parts={parts ? JSON.stringify(parts) : undefined} data-intro={intro ? '' : undefined} data-start={start} data-focusable={focusable ? '' : undefined} data-look={look}>
-  <div class="scene__view"><canvas role="img" aria-label={label} tabindex="0"></canvas><div class="scene__labels"></div><p class="scene__hud" aria-live="polite"></p></div>
+  <div class="scene__view">{deskImg && <picture class="scene__poster" data-d={fit(poster)} data-m={phoneImg ? fit(`${poster}-m`) : undefined}>{phoneImg && <source media="(max-width: 860px)" srcset={phoneImg.src} />}<img src={deskImg.src} width={deskImg.attributes.width} height={deskImg.attributes.height} alt="" fetchpriority="high" decoding="async" /></picture>}{deskImg && <script is:inline>fitPoster(document.currentScript.previousElementSibling)</script>}<canvas role="img" aria-label={label} tabindex="0"></canvas><div class="scene__labels"></div><p class="scene__hud" aria-live="polite"></p></div>
   <div class="scene__bar">
     {!look && (
       <div class="modes" role="group" aria-label="View">

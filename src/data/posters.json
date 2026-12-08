@@ -1,0 +1,182 @@
+{
+ "poster-home": [
+  834,
+  568,
+  2.4304,
+  0.64,
+  0.17,
+  1.02,
+  26
+ ],
+ "poster-mercedes-engine-repair": [
+  656,
+  565,
+  1.9948,
+  1.87,
+  0.16,
+  0.98,
+  26
+ ],
+ "poster-mercedes-transmission-repair": [
+  656,
+  565,
+  2.2871,
+  1.53,
+  0.16,
+  0.98,
+  26
+ ],
+ "poster-mercedes-brake-repair": [
+  656,
+  565,
+  1.32,
+  1.2909,
+  0.1,
+  0.98,
+  26
+ ],
+ "poster-mercedes-ac-repair": [
+  656,
+  565,
+  1.5177,
+  1.4,
+  0.1,
+  0.98,
+  26
+ ],
+ "poster-mercedes-electrical-repair": [
+  656,
+  565,
+  1.5175,
+  0.9938,
+  0.26,
+  0.98,
+  26
+ ],
+ "poster-mercedes-diagnostics": [
+  656,
+  565,
+  1.6889,
+  1.4872,
+  0.06,
+  0.98,
+  26
+ ],
+ "poster-mercedes-oil-change": [
+  656,
+  565,
+  2.8567,
+  1.6051,
+  0.36,
+  0.98,
+  26
+ ],
+ "poster-mercedes-body-shop": [
+  656,
+  565,
+  2.4304,
+  0.64,
+  0.17,
+  1.02,
+  26
+ ],
+ "poster-mercedes-painting": [
+  656,
+  565,
+  2.4304,
+  0.64,
+  0.17,
+  1.02,
+  26
+ ],
+ "poster-home-m": [
+  366,
+  446,
+  2.4304,
+  0.64,
+  0.17,
+  1.02,
+  26
+ ],
+ "poster-mercedes-engine-repair-m": [
+  366,
+  484,
+  1.9948,
+  1.87,
+  0.16,
+  0.98,
+  26
+ ],
+ "poster-mercedes-transmission-repair-m": [
+  366,
+  466,
+  2.2871,
+  1.53,
+  0.16,
+  0.98,
+  26
+ ],
+ "poster-mercedes-brake-repair-m": [
+  366,
+  454,
+  1.32,
+  1.2909,
+  0.1,
+  0.98,
+  26
+ ],
+ "poster-mercedes-ac-repair-m": [
+  366,
+  454,
+  1.5177,
+  1.4,
+  0.1,
+  0.98,
+  26
+ ],
+ "poster-mercedes-electrical-repair-m": [
+  366,
+  496,
+  1.5175,
+  0.9938,
+  0.26,
+  0.98,
+  26
+ ],
+ "poster-mercedes-diagnostics-m": [
+  366,
+  484,
+  1.6889,
+  1.4872,
+  0.06,
+  0.98,
+  26
+ ],
+ "poster-mercedes-oil-change-m": [
+  366,
+  484,
+  2.8567,
+  1.6051,
+  0.36,
+  0.98,
+  26
+ ],
+ "poster-mercedes-body-shop-m": [
+  366,
+  484,
+  2.4304,
+  0.64,
+  0.17,
+  1.02,
+  26
+ ],
+ "poster-mercedes-painting-m": [
+  366,
+  448,
+  2.4304,
+  0.64,
+  0.17,
+  1.02,
+  26
+ ]
+}
