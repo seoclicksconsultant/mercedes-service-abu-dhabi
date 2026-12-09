@@ -17,7 +17,7 @@ import HeroBand from '../components/HeroBand.astro';
 import { readCopy, groupItems, hasUrgency, textOf, type Block, type Table, type Section } from '../lib/copy';
 import Cta from '../components/Cta.astro';
 import { BIZ } from '../data/business';
-import { link, abs, waAbout, lower, faqSchema, BUSINESS_ID, type Faq } from '../lib/links';
+import { link, abs, WA_BOOK, lower, faqSchema, BUSINESS_ID, type Faq } from '../lib/links';
 
 export async function getStaticPaths() {
   const all = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
@@ -61,7 +61,7 @@ const jobGroups = (rest: Block[]) => {
   return groups;
 };
 const faqs: Faq[] = sections.filter((s) => s.kind === 'faq').flatMap((s) => groupItems(s.rest).items.map((i): Faq => [i.title, textOf(i.body)]));
-const wa = waAbout(lower(d.short));
+const wa = WA_BOOK;
 const name = `Mercedes ${d.short}`;
 const url = abs(`${entry.id}/`);
 const schema = [
@@ -109,7 +109,7 @@ const carParts = [{ key: 'body', label: 'Panels' }, { key: 'paint', label: 'Clea
             {(s.kind === 'table' || s.kind === 'other' || (s.kind === 'signs' && s.rest.length > 1)) && <Blocks blocks={s.rest.filter((b) => b !== signs)} />}
           </Fragment>
         )}
-        {n % 3 === 1 && n < sections.length - 1 && <Cta dark={s.tone === 'sec--ink' || s.tone === 'sec--red'} text={`Questions about ${lower(d.short)} for your Mercedes? Talk to the workshop.`} topic={lower(d.short)} />}
+        {n % 3 === 1 && n < sections.length - 1 && <Cta dark={s.tone === 'sec--ink' || s.tone === 'sec--red'} text={`Questions about ${lower(d.short)} for your Mercedes? Talk to the workshop.`} />}
       </div></section>
     );
   })}

@@ -17,7 +17,7 @@ const business = {
   name: BIZ.name, alternateName: 'Mercedes Repair Abu Dhabi', url: abs(), telephone: BIZ.tel, email: BIZ.email,
   description: 'Independent Mercedes repair, service, diagnostics, body and paint in Musaffah M-37, Abu Dhabi.',
   image: abs('og.webp'), logo: abs('icon-512.png'), hasMap: BIZ.map,
-  parentOrganization: { '@type': 'Organization', name: BIZ.operator, foundingDate: '2016-06', sameAs: BIZ.social.map((s) => s[1]) },
+  parentOrganization: { '@type': 'Organization', name: BIZ.group, alternateName: BIZ.operator, foundingDate: '2016-06', sameAs: BIZ.social.map((s) => s[1]) },
   address: { '@type': 'PostalAddress', streetAddress: 'Plot No. 69, Musaffah M-37', addressLocality: 'Abu Dhabi', addressRegion: 'Abu Dhabi', addressCountry: 'AE' },
   paymentAccepted: ['Cash', ...PAYMENTS].join(', '),
   openingHoursSpecification: [

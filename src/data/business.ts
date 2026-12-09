@@ -1,9 +1,10 @@
-// Facts for Mercedes Service Abu Dhabi, run by Al Zaabi Autocare. Source: the client's "Complete Business Information" table,
+// Facts for Mercedes Star Forge, a branch of Al Zaabi Group (workshop: Al Zaabi Autocare). Source: the client's "Complete Business Information" table,
 // plus email, social links, package lists and Google reviews from https://alzaabiautocare.com/.
 
 export const BIZ = {
-  name: 'Mercedes Service Abu Dhabi',
-  operator: 'Al Zaabi Autocare', // the workshop this site is for
+  name: 'Mercedes Star Forge',
+  operator: 'Al Zaabi Autocare', // the workshop's name on Google Maps and in the legal pages
+  group: 'Al Zaabi Group', // Mercedes Star Forge is a branch of the group, not of Mercedes-Benz
   phone: '+971 50 669 7282', tel: '+971506697282', wa: '971506697282',
   email: 'info@alzaabiautocare.com',
   // Where the estimate form posts (an SMTP mail script or form service). Empty: the form opens the visitor's email app instead.

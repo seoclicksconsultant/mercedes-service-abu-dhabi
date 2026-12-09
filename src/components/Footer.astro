@@ -38,9 +38,9 @@ const trust: [IconName, string, string][] = [['star', BIZ.rating, `${BIZ.reviews
     </div>
   </div>
   <div class="sf__end"><div class="wrap">
-    <p>© {year} Mercedes Service Abu Dhabi. All rights reserved.</p>
+    <p>© {year} {BIZ.name}. All rights reserved.</p>
     <p class="sf__nav"><a href={link('terms-conditions/')}>Terms</a><a href={link('privacy-policy/')}>Privacy</a><a href={link('contact-us/')}>Contact</a></p>
-    <p class="sf__tm">Independent Mercedes specialists since 2016. Mercedes-Benz and the three-pointed star belong to Mercedes-Benz Group AG, and we have no link to the brand beyond repairing its cars.</p>
+    <p class="sf__tm">{BIZ.name} is a branch of {BIZ.group}, forging trust since 2016. Not a Mercedes-Benz dealer or affiliate.</p>
   </div></div>
 </footer>
 <div class="bar" aria-label="Quick contact"><a href={`tel:${BIZ.tel}`}><Icon name="phone" />Call now</a><a class="bar__wa" href={wa} target="_blank" rel="noopener"><Icon name="wa" />WhatsApp</a></div>

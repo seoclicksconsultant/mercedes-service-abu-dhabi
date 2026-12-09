@@ -1,9 +1,9 @@
 ---
 import Icon from './Icon.astro';
 import { AREA_MAP, WORKSHOP } from '../data/areas';
-import { waLink } from '../lib/links';
+import { waFrom } from '../lib/links';
 // WhatsApp message for the area picked on the map
-const waArea = (name: string) => waLink(`Hi, I'm in ${name}. I'd like to book my Mercedes in.`);
+const waArea = waFrom;
 const embed = (name: string) => `https://maps.google.com/maps?saddr=${encodeURIComponent(`${name}, Abu Dhabi, UAE`)}&daddr=${WORKSHOP.lat},${WORKSHOP.lon}&output=embed`;
 const first = AREA_MAP[0];
 ---

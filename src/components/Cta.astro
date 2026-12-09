@@ -1,16 +1,15 @@
 ---
-// Call now + WhatsApp row placed between sections. Inside a [data-wa-scope] block, hovering or picking an item
-// marked [data-wa-topic] rewrites the WhatsApp message and the line of text for that item (see site.ts).
+// Call now + WhatsApp row placed between sections. The WhatsApp message is the same generic one everywhere.
 import Icon from './Icon.astro';
 import { BIZ } from '../data/business';
-import { waAbout, WA_BOOK } from '../lib/links';
-interface Props { text?: string; topic?: string; dark?: boolean }
-const { text = 'Not sure what your car needs? Talk to the workshop.', topic, dark } = Astro.props;
+import { WA_BOOK } from '../lib/links';
+interface Props { text?: string; dark?: boolean }
+const { text = 'Not sure what your car needs? Talk to the workshop.', dark } = Astro.props;
 ---
 <div class:list={['cta', { 'cta--dark': dark }]}>
-  <p data-cta-text>{text}</p>
+  <p>{text}</p>
   <div class="cta__btns">
     <a class="btn" href={`tel:${BIZ.tel}`}><Icon name="phone" />Call now</a>
-    <a class="btn btn--wa" href={topic ? waAbout(topic) : WA_BOOK} target="_blank" rel="noopener" data-wa data-num={BIZ.wa}><Icon name="wa" />WhatsApp</a>
+    <a class="btn btn--wa" href={WA_BOOK} target="_blank" rel="noopener"><Icon name="wa" />WhatsApp</a>
   </div>
 </div>

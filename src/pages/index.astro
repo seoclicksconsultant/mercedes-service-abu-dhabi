@@ -18,7 +18,7 @@ import BookBand from '../components/BookBand.astro';
 import Head from '../components/Head.astro';
 import { BIZ } from '../data/business';
 import { readCopy, signsTable, hasUrgency } from '../lib/copy';
-import { link, lower, faqSchema, WA_BOOK, type Faq } from '../lib/links';
+import { link, faqSchema, WA_BOOK, type Faq } from '../lib/links';
 
 const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
 const systems = services.flatMap((s) => {
@@ -102,10 +102,10 @@ const checks = [
     <HeroBand />
   </section>
 
-  <section class="sec" id="services"><div class="wrap" data-wa-scope>
+  <section class="sec" id="services"><div class="wrap">
     <Head title="Mercedes service Abu Dhabi drivers rely on" text="Nine jobs with their own page: what fails, how it is fixed and what to ask before you pay." />
     <div class="svc">{services.map((s) => (
-      <a href={link(`${s.id}/`)} class="rv" data-tilt data-wa-topic={lower(s.data.short)}><span class="svc__pic"><Pic name={s.data.photo} width={800} sizes="(max-width: 700px) 100vw, 400px" /></span><Pic name={`part-${s.data.part}`} width={240} class="svc__part" /><span class="svc__body"><h3>Mercedes {s.data.short}</h3><p>{s.data.blurb}</p><ul>{jobsOf(s).map((j) => <li set:html={j} />)}</ul><b>View service <Icon name="arrow" /></b></span></a>
+      <a href={link(`${s.id}/`)} class="rv" data-tilt><span class="svc__pic"><Pic name={s.data.photo} width={800} sizes="(max-width: 700px) 100vw, 400px" /></span><Pic name={`part-${s.data.part}`} width={240} class="svc__part" /><span class="svc__body"><h3>Mercedes {s.data.short}</h3><p>{s.data.blurb}</p><ul>{jobsOf(s).map((j) => <li set:html={j} />)}</ul><b>View service <Icon name="arrow" /></b></span></a>
     ))}</div>
     <Cta text="Point at a service to ask us about it, or call the workshop." />
   </div></section>
@@ -118,11 +118,11 @@ const checks = [
     <Numbers />
   </div></section>
 
-  <section class="sec sec--ink checksec" id="check"><div class="wrap" data-wa-scope>
+  <section class="sec sec--ink checksec" id="check"><div class="wrap">
     <Head title="The 360-degree check, part by part" text="Every point below is looked at before you get a price. Pick one and the car turns to it." />
     <div class="check" data-checks>
       <div class="check__stick"><Scene name="gt" label="See-through Mercedes-AMG GT showing each inspection point, drag to rotate" class="check__scene" color="0xc4282c" look="glass" focusable parts={checks.map(([key, label]) => ({ key, label }))} /></div>
-      <ol class="checks">{checks.map(([key, label, text], i) => <li data-focus={key} data-wa-topic={`the ${lower(label)} check`} class:list={{ on: i === 0 }}><i>{String(i + 1).padStart(2, '0')}</i><b>{label}</b><small>{text}</small></li>)}</ol>
+      <ol class="checks">{checks.map(([key, label, text], i) => <li data-focus={key} class:list={{ on: i === 0 }}><i>{String(i + 1).padStart(2, '0')}</i><b>{label}</b><small>{text}</small></li>)}</ol>
     </div>
     <Cta dark text="Want this check on your car? Ask about the point you picked." />
   </div></section>
@@ -152,7 +152,7 @@ const checks = [
   <section class="sec sec--paper"><div class="wrap">
     <Head title="Why Abu Dhabi heat calls for a Mercedes specialist" text='Factory service intervals assume moderate climates. Summers here pass 45°C. UAE heat speeds up the chemical reactions inside a battery, and <a href="https://gulfnews.com/uae/selling-your-car-in-uae-how-summer-heat-damage-can-slash-resale-value-and-what-owners-can-do-1.500625441" target="_blank" rel="noopener">Gulf News reports</a> most batteries here last only a couple of years.' />
     <DataTable head={['Component', 'In the UAE', 'What we check']} rows={heat} />
-    <Cta text="Summer coming? Book a heat check before the temperature peaks." topic="a summer heat check" />
+    <Cta text="Summer coming? Book a heat check before the temperature peaks." />
   </div></section>
 
   <section class="sec"><div class="wrap"><div class="duo">

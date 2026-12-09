@@ -1,6 +1,6 @@
-# Mercedes Service Abu Dhabi
+# Mercedes Star Forge
 
-Astro landing site for Mercedes Service Abu Dhabi (also Mercedes Repair Abu Dhabi), run by Al Zaabi Autocare, Plot No. 69, Musaffah M-37, Abu Dhabi. Output is static HTML.
+Astro landing site for Mercedes Star Forge, the Mercedes workshop of Al Zaabi Autocare, targeting "Mercedes service / repair Abu Dhabi". Workshop: Plot No. 69, Musaffah M-37, Abu Dhabi. Output is static HTML.
 
 ## Run it
 

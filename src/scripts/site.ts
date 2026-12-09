@@ -47,7 +47,7 @@ for (const box of document.querySelectorAll<HTMLElement>('[data-checks]')) {
   const items = [...box.querySelectorAll<HTMLElement>('.checks li')], scene = box.querySelector<HTMLElement>('[data-scene]')!;
   const phone = matchMedia('(max-width: 860px)');
   let now = -1, auto = !still, shown = false;
-  const go = (k: number) => { now = k; items.forEach((it, n) => it.classList.toggle('on', n === k)); setTopic(box.closest('[data-wa-scope]'), items[k]); if (scene.dataset.ready !== undefined) scene.dispatchEvent(new CustomEvent('focus-part', { detail: items[k].dataset.focus })); };
+  const go = (k: number) => { now = k; items.forEach((it, n) => it.classList.toggle('on', n === k)); if (scene.dataset.ready !== undefined) scene.dispatchEvent(new CustomEvent('focus-part', { detail: items[k].dataset.focus })); };
   scene.addEventListener('ready', () => setTimeout(() => go(Math.max(0, now)), 1200));
   items.forEach((it, k) => {
     it.tabIndex = 0; it.setAttribute('role', 'button');
@@ -175,16 +175,3 @@ for (const box of document.querySelectorAll<HTMLElement>('.table, .cluster__tabs
   paint();
 }
 
-// CTA rows: the WhatsApp message follows the item the visitor points at or picks
-function setTopic(scope: Element | null, item: HTMLElement) {
-  const btn = scope?.querySelector<HTMLAnchorElement>('[data-wa]'), topic = item.dataset.waTopic;
-  if (!btn || !topic) return;
-  btn.href = `https://wa.me/${btn.dataset.num}?text=${encodeURIComponent(`Hi, I need help with ${topic} for my Mercedes.`)}`;
-  const line = scope!.querySelector<HTMLElement>('[data-cta-text]');
-  if (line) line.textContent = `Ask us about ${topic}.`;
-}
-for (const scope of document.querySelectorAll('[data-wa-scope]')) {
-  for (const item of scope.querySelectorAll<HTMLElement>('[data-wa-topic]')) {
-    for (const ev of ['pointerenter', 'focusin']) item.addEventListener(ev, () => setTopic(scope, item));
-  }
-}

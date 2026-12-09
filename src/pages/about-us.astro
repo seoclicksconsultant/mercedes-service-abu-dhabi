@@ -52,7 +52,7 @@ const range = ['Sedans: A, C, E and S-Class', 'Coupes and 4-doors: CLA, CLE, CLS
       <div class="ahero__text">
         <p class="ahero__tag">Since June 2016 · Musaffah M-37</p>
         <h1>About us: independent since 2016</h1>
-        <p class="lead">We are the Mercedes side of {BIZ.operator}: 23 mechanics on a 2,800 square metre floor in Musaffah, open seven days a week. We are not a dealer, and we tell you the price in writing before we touch the car.</p>
+        <p class="lead">We are the Mercedes branch of {BIZ.group}: 23 mechanics on a 2,800 square metre floor in Musaffah, open seven days a week. We are not a dealer, and we tell you the price in writing before we touch the car.</p>
         <div class="btns"><a class="btn" href={`tel:${BIZ.tel}`}><Icon name="phone" />Call now</a><a class="btn btn--line" href={link("contact-us/")}>Contact us</a></div>
       </div>
       <div class="ahero__shots" aria-hidden="true">
@@ -69,7 +69,7 @@ const range = ['Sedans: A, C, E and S-Class', 'Coupes and 4-doors: CLA, CLE, CLS
     <div class="story__intro rv" data-rv="left">
       <p class="story__year" aria-hidden="true">2016</p>
       <h2>Our story</h2>
-      <p>{BIZ.operator} opened in Musaffah M-37 in June 2016. Mercedes Service is the part of the workshop that works only on Mercedes cars.</p>
+      <p>{BIZ.operator} opened in Musaffah M-37 in June 2016. {BIZ.name} is the {BIZ.group} branch that works only on Mercedes cars.</p>
       <p>More than ten years later, the same workshop has room for 43 cars a day and offers 55 services, with 23 mechanics on a 2,800 square metre floor.</p>
     </div>
     <ol class="story__line">{story.map(([when, t, x]) => <li class="rv"><span>{when}</span><h3>{t}</h3><p>{x}</p></li>)}</ol>
