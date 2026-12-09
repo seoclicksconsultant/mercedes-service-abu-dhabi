@@ -3,7 +3,9 @@ import Icon from './Icon.astro';
 import type { Faq } from '../lib/links';
 interface Props { items: Faq[] }
 const { items } = Astro.props;
+// One answer open at a time (native exclusive <details name>, plus a fallback in site.ts); the first starts open.
+const group = `faq-${Math.random().toString(36).slice(2, 8)}`;
 ---
 <div class="faq">
-  {items.map(([q, a], i) => <details class="rv"><summary><i>{String(i + 1).padStart(2, '0')}</i><span set:html={q} /><Icon name="down" /></summary><div><p set:html={a} /></div></details>)}
+  {items.map(([q, a], i) => <details class="rv" name={group} open={i === 0}><summary><i>{String(i + 1).padStart(2, '0')}</i><span set:html={q} /><Icon name="down" /></summary><div><p set:html={a} /></div></details>)}
 </div>

@@ -191,3 +191,9 @@ for (const box of document.querySelectorAll<HTMLElement>('.table, .cluster__tabs
   paint();
 }
 
+
+// FAQ: only one answer open at a time (fallback for browsers without <details name>)
+document.querySelectorAll('.faq').forEach((faq) => {
+  const all = [...faq.querySelectorAll('details')];
+  all.forEach((d) => d.addEventListener('toggle', () => { if (d.open) all.forEach((o) => { if (o !== d && o.open) o.open = false; }); }));
+});
