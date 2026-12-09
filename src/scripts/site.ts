@@ -121,12 +121,28 @@ for (const box of document.querySelectorAll<HTMLElement>('[data-gauge]')) {
 // Menus
 const mega = document.getElementById('mega'), megaBtn = document.querySelector<HTMLButtonElement>('.nav__dd');
 if (mega && megaBtn) {
-  const set = (o: boolean) => { mega.classList.toggle('is-open', o); megaBtn.setAttribute('aria-expanded', String(o)); };
+  // Panel sits under the Services button, only as wide as its content; the notch points at the button.
+  const place = () => {
+    const host = mega.offsetParent as HTMLElement | null, b = megaBtn.getBoundingClientRect(), h = host?.getBoundingClientRect() ?? { left: 0, width: innerWidth };
+    const w = mega.offsetWidth, x = Math.max(16, Math.min(b.left - h.left - 24, h.width - w - 16));
+    mega.style.setProperty('--mx', `${x}px`);
+    mega.style.setProperty('--nx', `${b.left - h.left + b.width / 2 - x}px`);
+  };
+  const set = (o: boolean) => { if (o) place(); mega.classList.toggle('is-open', o); megaBtn.setAttribute('aria-expanded', String(o)); };
   megaBtn.addEventListener('click', () => set(!mega.classList.contains('is-open')));
   document.addEventListener('click', (e) => { if (!mega.contains(e.target as Node) && !megaBtn.contains(e.target as Node)) set(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mega.classList.contains('is-open')) { set(false); megaBtn.focus(); } });
-  const shots = [...mega.querySelectorAll('.mega__show figure')];
-  mega.querySelectorAll<HTMLElement>('.mega__list a').forEach((a, i) => { for (const ev of ['pointerenter', 'focus']) a.addEventListener(ev, () => shots.forEach((f, k) => f.classList.toggle('on', k === i))); });
+  mega.addEventListener('focusout', (e) => { if (!mega.contains(e.relatedTarget as Node) && e.relatedTarget !== megaBtn) set(false); });
+  // Mouse: open on hover, close as soon as the pointer leaves both the button and the panel.
+  if (matchMedia('(hover: hover)').matches) {
+    let t = 0;
+    const open = () => { clearTimeout(t); set(true); }, close = () => { clearTimeout(t); t = window.setTimeout(() => set(false), 120); };
+    for (const el of [megaBtn, mega]) { el.addEventListener('pointerenter', open); el.addEventListener('pointerleave', close); }
+  }
+  const rail = mega.querySelector<HTMLElement>('.mega__rail')!, stage = mega.querySelector<HTMLAnchorElement>('.mega__stage')!;
+  const links = [...rail.querySelectorAll<HTMLAnchorElement>('a')], shots = [...stage.querySelectorAll('figure')];
+  const pick = (i: number) => { rail.style.setProperty('--k', String(i)); stage.href = links[i].href; links.forEach((a, k) => a.classList.toggle('on', k === i)); shots.forEach((f, k) => f.classList.toggle('on', k === i)); };
+  links.forEach((a, i) => { for (const ev of ['pointerenter', 'focus']) a.addEventListener(ev, () => pick(i)); });
 }
 const drawer = document.getElementById('drawer');
 drawer?.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) drawer.hidePopover(); });

@@ -32,15 +32,15 @@ const services = (await getCollection('services')).sort((a, b) => a.data.order -
     <a class="header__book" href={book}><span>Book now</span><Icon name="arrow" /></a>
     <button class="menu-btn" type="button" popovertarget="drawer" aria-label="Open menu"><span></span><span></span><span></span></button>
   </div>
-  <div class="mega" id="mega"><div class="wrap mega__grid">
-    <div class="mega__list">
-      {services.map((s, i) => <a href={link(`${s.id}/`)} data-i={i}><span class="mega__pic"><Pic name={`part-${s.data.part}`} width={144} /></span><span><b>{s.data.short}</b><small>{s.data.blurb}</small></span><Icon name="arrow" /></a>)}
-    </div>
-    <div class="mega__show">
-      {services.map((s, i) => <figure class:list={{ on: i === 0 }}><Pic name={s.data.photo} width={640} sizes="360px" /><figcaption><b>Mercedes {s.data.short}</b></figcaption></figure>)}
-      <p><b>Up to 35% off repairs</b><span>Depends on the car and the offer</span></p>
-    </div>
-  </div></div>
+  <div class="mega" id="mega">
+    <nav class="mega__rail" aria-label="Services">
+      {services.map((s, i) => <a href={link(`${s.id}/`)} class:list={{ on: i === 0 }}><i>{String(i + 1).padStart(2, '0')}</i>{s.data.short}<Icon name="arrow" /></a>)}
+    </nav>
+    <a class="mega__stage" href={link(`${services[0].id}/`)} tabindex="-1" aria-hidden="true">
+      {services.map((s, i) => <figure class:list={{ on: i === 0 }}><Pic name={s.data.photo} width={720} sizes="520px" /><span class="mega__part"><Pic name={`part-${s.data.part}`} width={144} /></span><figcaption><small>Service {String(i + 1).padStart(2, '0')} / {String(services.length).padStart(2, '0')}</small><b>Mercedes {s.data.short}</b><span>{s.data.blurb}</span></figcaption></figure>)}
+      <span class="mega__foot"><span><b>Up to 35% off repairs</b><em>Depends on the car and the offer</em></span><span>View service <Icon name="arrow" /></span></span>
+    </a>
+  </div>
 </header>
 <div id="drawer" class="drawer" popover>
   <div class="drawer__top"><Logo /><button class="drawer__x" type="button" popovertarget="drawer" popovertargetaction="hide" aria-label="Close menu"><Icon name="close" /></button></div>
