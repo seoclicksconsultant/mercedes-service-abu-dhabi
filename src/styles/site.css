@@ -607,3 +607,11 @@ img.brand--footer { height: 72px; }
 .drawer__top img.brand { height: 46px; }
 @media (max-width: 600px) { .header__main img.brand { height: 44px; } img.brand--footer { height: 62px; } }
 @media (max-width: 1040px) { .mega { display: none; } }
+/* Round 16: ways to pay on phones: all cards visible, no scroller (4 + 3, second row centred) */
+@media (max-width: 860px) {
+  .paycards { flex-wrap: wrap; justify-content: center; overflow: visible; margin: 0; padding-bottom: 0; gap: 7px; }
+  .paycard { flex: 0 0 calc((100% - 21px) / 4); min-width: 0; max-width: none; aspect-ratio: 1.5; padding: 6px 7px; }
+  .paycard__chip { left: 7px; top: 7px; width: 15px; height: 11px; }
+  .paycard b { font-size: clamp(.56rem, 2.6vw, .7rem); line-height: 1.12; }
+}
+@media (min-width: 561px) and (max-width: 860px) { .paycard { flex-basis: calc((100% - 42px) / 7); } }
