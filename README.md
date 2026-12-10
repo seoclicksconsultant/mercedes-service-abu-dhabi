@@ -50,33 +50,16 @@ Pages are `noindex, nofollow` (set in `src/layouts/Base.astro`). `.github/workfl
 
 ## SEO rules built in
 
+- **Domain:** https://mercedeworkshop.com, set as `site` in `astro.config.mjs`. Canonicals, schema, `llms.txt`, `robots.txt` and `sitemap.xml` are built from it.
 - **Canonical:** every page has a self-referencing canonical built from its own clean path (no query string, no hash). See `src/layouts/Base.astro`.
-  On Cloudflare Workers, `worker/index.js` (wired up in `wrangler.jsonc`) swaps the build origin for the address the visitor used, in pages and the sitemap.
-  So workers.dev and the final custom domain both get correct self-referencing canonicals with nothing to change at launch.
-  The Worker also sends `X-Robots-Tag: noindex, follow` on URLs with `s`, `q`, `search` or `query`.
-- **Search URLs:** any URL with `s`, `q`, `search` or `query` in its query string must send `X-Robots-Tag: noindex, follow`.
-  GitHub Pages cannot add response headers, so for now `Base.astro` rewrites the robots meta to `noindex` on those URLs.
-  Once the site moves to its own domain, set the header at the server or CDN too:
-
-  Cloudflare (Rules → Transform Rules → Modify Response Header), expression:
-  ```
-  any(http.request.uri.args.names[*] in {"s" "q" "search" "query"})
-  ```
-  Set static header `X-Robots-Tag` = `noindex, follow`.
-
-  Nginx:
-  ```
-  if ($args ~* "(^|&)(s|q|search|query)=") { add_header X-Robots-Tag "noindex, follow" always; }
-  ```
-
-  Apache (.htaccess):
-  ```
-  RewriteEngine On
-  RewriteCond %{QUERY_STRING} (^|&)(s|q|search|query)= [NC]
-  RewriteRule .* - [E=SEARCHURL:1]
-  Header always set X-Robots-Tag "noindex, follow" env=SEARCHURL
-  ```
-- **Launch:** change `robots` in `Base.astro` (and `src/pages/contact.astro`) from `noindex, nofollow` to `index, follow`.
+- **Redirects (Cloudflare Worker):** `worker/index.js`, wired up in `wrangler.jsonc`, runs before the static files.
+  It sends http, www and workers.dev requests, `/index.html`, paths without a trailing slash and the old `/contact/` to the final `https://mercedeworkshop.com/.../` URL in one 301 hop.
+  Keep Cloudflare's "Always Use HTTPS" off. If it is on, http://www gets two hops: Cloudflare's own redirect first, then the Worker's.
+- **Search URLs:** any URL with `s`, `q`, `search` or `query` in its query string gets `X-Robots-Tag: noindex, follow` from the Worker.
+  The robots meta switches to `noindex, follow` there too.
+- **Robots:** the site is `index, follow` (`Base.astro`).
+  `/contact/` is only a fallback redirect page and stays `noindex, follow`.
+- **GitHub Pages:** no longer deployed automatically. The workflow only runs by hand, so the github.io copy does not compete with the live domain.
 
 ## 3D posters
 

@@ -1,10 +1,10 @@
 import { defineConfig } from 'astro/config';
 
-// The site lives at the root of its address: no slug in front of the home page.
-// Until a custom domain is connected, GitHub Pages itself adds /mercedes-service-abu-dhabi/,
-// so .github/workflows/deploy.yml passes that in as SITE_BASE for the live build only.
+// Live address: https://mercedeworkshop.com (served by the Cloudflare Worker in wrangler.jsonc).
+// Canonicals, schema, llms.txt and sitemap.xml are all built from `site`. The Worker sends every other
+// host (www, http, workers.dev) to this one in a single 301.
 export default defineConfig({
-  site: process.env.SITE_URL ?? 'https://seoclicksconsultant.github.io',
+  site: process.env.SITE_URL ?? 'https://mercedeworkshop.com',
   base: process.env.SITE_BASE ?? '/',
   trailingSlash: 'always',
   devToolbar: { enabled: false },

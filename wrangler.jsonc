@@ -1,11 +1,13 @@
-// Cloudflare Workers deploy: serves ./dist and runs worker/index.js for pages (canonical origin + search-param noindex).
-// "name" must match the existing Worker so the same workers.dev address and routes are kept.
+// Cloudflare Workers deploy: builds the site, serves ./dist, and runs worker/index.js first for pages
+// (single-hop redirect to https://mercedeworkshop.com + search-param noindex).
+// "name" must match the existing Worker so its custom domains and workers.dev address are kept.
 {
   "name": "mercedes-service-abu-dhabi",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   // Cloudflare's deploy step only runs "npx wrangler deploy", so the site is built here first.
   "build": { "command": "npm run build" },
+  "vars": { "CANONICAL_ORIGIN": "https://mercedeworkshop.com" },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
