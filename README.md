@@ -51,6 +51,9 @@ Pages are `noindex, nofollow` (set in `src/layouts/Base.astro`). `.github/workfl
 ## SEO rules built in
 
 - **Canonical:** every page has a self-referencing canonical built from its own clean path (no query string, no hash). See `src/layouts/Base.astro`.
+  On Cloudflare Workers, `worker/index.js` (wired up in `wrangler.jsonc`) swaps the build origin for the address the visitor used, in pages and the sitemap.
+  So workers.dev and the final custom domain both get correct self-referencing canonicals with nothing to change at launch.
+  The Worker also sends `X-Robots-Tag: noindex, follow` on URLs with `s`, `q`, `search` or `query`.
 - **Search URLs:** any URL with `s`, `q`, `search` or `query` in its query string must send `X-Robots-Tag: noindex, follow`.
   GitHub Pages cannot add response headers, so for now `Base.astro` rewrites the robots meta to `noindex` on those URLs.
   Once the site moves to its own domain, set the header at the server or CDN too:
