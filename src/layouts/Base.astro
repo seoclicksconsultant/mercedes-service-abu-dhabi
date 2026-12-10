@@ -41,6 +41,10 @@ const json = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
          the header itself is set at the server or CDN, see README "Search URLs". -->
     <script is:inline>(function(){var p=new URLSearchParams(location.search);if(['s','q','search','query'].some(function(k){return p.has(k)})){var m=document.querySelector('meta[name="robots"]');m.content='noindex, '+(/nofollow/.test(m.content)?'nofollow':'follow')}})()</script>
     <link rel="canonical" href={canonical} />
+    <meta name="google-site-verification" content="zC4o4f844pUv19GwKUaJLaeYQMhFbgWSxh83oJLdfGY" />
+    <!-- Google tag (gtag.js) -->
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-T8YKPS5CCD"></script>
+    <script is:inline>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-T8YKPS5CCD');</script>
     <meta name="theme-color" content="#0b0c0e" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={BIZ.name} />
